@@ -570,7 +570,7 @@ function renderQuestion() {
     let okMain, err = '';
     if (q.mode === 'n') okMain = checkName(q.c, q.sys, val);
     else { const r = checkFormula(q.c, val); okMain = r.ok; err = r.err || ''; }
-    const okGroup = chosen === q.c.type;
+    const okGroup = (q.c.groups || [q.c.type]).includes(chosen);
     const ok = okMain && okGroup;
     { const r = $('#check').getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, ok ? 'good' : 'bad'); }
     q.done = true; q.answer = val; q.ok = ok; q.okMain = okMain; q.okGroup = okGroup; q.chosen = chosen;
@@ -580,7 +580,7 @@ function renderQuestion() {
     store.types[q.c.type] = store.types[q.c.type] || { ok: 0, tot: 0 }; store.types[q.c.type].tot++; if (ok) store.types[q.c.type].ok++;
     save();
     (fIn || $('#ans-name')).readOnly = true;
-    $$('[data-g]').forEach(b => { if (b.dataset.g === q.c.type) b.classList.add('right'); else if (b.dataset.g === chosen) b.classList.add('wrong'); });
+    $$('[data-g]').forEach(b => { if ((q.c.groups || [q.c.type]).includes(b.dataset.g)) b.classList.add('right'); else if (b.dataset.g === chosen) b.classList.add('wrong'); });
     $('#feedback').innerHTML = feedbackHTML(q, err);
     $('#check').textContent = sess.i + 1 < sess.qs.length ? 'Siguiente →' : 'Ver resultados';
     $('#hint').hidden = true;
@@ -594,7 +594,7 @@ function feedbackHTML(q, err) {
   const head = q.ok ? '<p class="verdict good">¡Correcto!</p>' : `<p class="verdict bad">${q.okMain ? 'El ' + (q.mode === 'n' ? 'nombre' : 'fórmula') + ' está bien, pero el grupo no.' : q.okGroup ? 'El grupo está bien, pero ' + (q.mode === 'n' ? 'el nombre no.' : 'la fórmula no.') : 'Revisa la respuesta y el grupo.'}</p>`;
   const lines = [];
   if (err) lines.push(`<li class="err">${esc(err)}</li>`);
-  lines.push(`<li><b>Grupo:</b> ${TYPE_LABEL[c.type]}</li>`);
+  lines.push(`<li><b>Grupo:</b> ${TYPE_LABEL[c.type]}${c.groups && c.groups.length > 1 ? ` (también se acepta: ${c.groups.slice(1).map(t => TYPE_LABEL[t]).join(', ')})` : ''}</li>`);
   chargeNotes(c).forEach(n => lines.push(`<li>${fmtF(n)}</li>`));
   if (q.mode === 'f' && c.type !== 'hidrato' && c.cats.length === 1 && c.ans.length === 1 && !c.oh) {
     const [ci] = c.cats[0], [ai] = c.ans[0];
@@ -602,7 +602,7 @@ function feedbackHTML(q, err) {
     lines.push(`<li>Se cruzan las cargas: ${ionH(ci.f, ci.q, '+')} y ${ai.f === 'O2' ? 'O<sub>2</sub>' : fmtF(af)}<sup>${ai.q}−</sup> → ${fx(c.formula)}</li>`);
   }
   lines.push(`<li><b>Patrón ${q.sys}:</b> ${esc(patternFor(c, q.sys))}</li>`);
-  const alts = (namesIn(c, q.sys) || []).slice(1).filter(x => !x.includes('monooxo'));
+  const alts = (namesIn(c, q.sys) || []).slice(1).filter(x => !/mono/.test(x) && !x.includes('hidrógenoorto'));
   return `<div class="fb ${q.ok ? 'is-ok' : 'is-bad'}">${head}
     <div class="answer">${fx(c.formula)} <span class="arr">→</span> <b>${esc(name)}</b></div>
     ${!q.ok && q.okMain === false ? `<p class="small muted">Escribiste: <span class="${q.mode === 'f' ? 'mono' : ''}">${q.mode === 'f' ? fmtF(q.answer) : esc(q.answer)}</span></p>` : ''}

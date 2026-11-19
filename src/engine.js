@@ -1,6 +1,7 @@
 /* ===== Motor de nomenclatura (sin DOM) ===== */
 const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 const GR = ['', 'mono', 'di', 'tri', 'tetra', 'penta', 'hexa', 'hepta', 'octa', 'nona', 'deca', 'undeca'];
+GR[12] = 'dodeca'; GR[18] = 'octadeca';
 const ESP = ['', '', 'bis', 'tris', 'tetraquis', 'pentaquis', 'hexaquis', 'heptaquis'];
 const OXP = ['', 'monóxido', 'dióxido', 'trióxido', 'tetróxido', 'pentóxido', 'hexóxido', 'heptóxido'];
 const OXP_ALT = ['', 'óxido', 'dióxido', 'trióxido', 'tetraóxido', 'pentaóxido', 'hexaóxido', 'heptaóxido'];
@@ -41,6 +42,7 @@ const EL = {
   S: { n: 'azufre', ox: [2, 4, 6], sa: { 2: 'hiposulfuroso', 4: 'sulfuroso', 6: 'sulfúrico' }, cl: 'nm' },
   Se: { n: 'selenio', ox: [2, 4, 6], sa: { 2: 'hiposelenioso', 4: 'selenioso', 6: 'selénico' }, cl: 'nm' },
   Te: { n: 'telurio', ox: [2, 4, 6], sa: { 2: 'hipoteluroso', 4: 'teluroso', 6: 'telúrico' }, cl: 'nm' },
+  Ti: { n: 'titanio', ox: [2, 3, 4] },
   Cr: { n: 'cromo', ox: [2, 3, 6] }, Mn: { n: 'manganeso', ox: [2, 3, 4, 6, 7] },
   V: { n: 'vanadio', ox: [2, 3, 4, 5] }, Mo: { n: 'molibdeno', ox: [2, 3, 4, 5, 6] },
   O: { n: 'oxígeno', cl: 'nm' }, F: { n: 'flúor', cl: 'nm' },
@@ -113,6 +115,13 @@ const POLY = {
   SiO4: { f: 'SiO4', q: 4, name: 'ortosilicato', acid: 'ortosilícico', c: 'Si', no: 4, root: 'silicato' },
 };
 const OXOANIONS = Object.keys(POLY);
+// iones que aparecen en las prácticas pero no se usan en los ejercicios generados
+Object.assign(POLY, {
+  C2H3O2: { f: 'C2H3O2', q: 1, name: 'acetato', acid: 'acético', c: 'C', nc: 2, no: 2, nosi: true },
+  S2O3: { f: 'S2O3', q: 2, name: 'tiosulfato', acid: 'tiosulfúrico', c: 'S', nc: 2, no: 3, nosi: true },
+  SeO4: { f: 'SeO4', q: 2, name: 'selenato', acid: 'selénico', c: 'Se', no: 4, root: 'seleniato' },
+  ClO4c: { f: 'ClO4', q: 3, name: 'ortoclorato', acid: 'ortoclórico', c: 'Cl', no: 4, root: 'clorato' },
+});
 const ACID_SALT_BASES = ['CO3', 'SO4', 'SO3', 'PO4', 'AsO4', 'AsO3'];
 
 function oxoPrefix(n) { return n === 1 ? 'monoxo' : GR[n] + 'oxo'; }
@@ -123,15 +132,23 @@ function an(id) {
   const nc = p.nc || 1, nh = p.nh || 0;
   const x = (2 * p.no - p.q - nh) / nc;
   const hp = nh ? pre(nh) + 'hidrógeno ' : '';
-  const si = `${hp}${oxoPrefix(p.no)}${nc > 1 ? GR[nc] : ''}${p.root} (${ROM[x]})`;
+  const si = p.nosi ? null : `${hp}${oxoPrefix(p.no)}${nc > 1 ? GR[nc] : ''}${p.root} (${ROM[x]})`;
   return { id, poly: true, nc, nh, x, si, ...p };
+}
+// ion por id; acepta aniones con hidrógeno: 'HSO4', 'H2PO4', 'HS' (hidrógenosulfuro)…
+function ion(id) {
+  if (id === 'OH' || MONO_AN[id] || POLY[id]) return an(id);
+  const m = id.match(/^H(\d?)(.+)$/);
+  if (m && POLY[m[2]]) return hAn(m[2], +(m[1] || 1));
+  if (m && MONO_AN[m[2]]) { const b = MONO_AN[m[2]]; return { id, f: 'H' + m[2], q: b.q - 1, name: 'hidrógeno' + b.name, poly: true, nh: 1, si: null }; }
+  throw new Error('ion desconocido ' + id);
 }
 function hAn(baseId, k) {
   const b = POLY[baseId];
   const p = { ...b, f: 'H' + (k > 1 ? k : '') + b.f, q: b.q - k, nh: k, name: pre(k) + 'hidrógeno' + b.name, acid: null };
   const nc = p.nc || 1;
   const x = (2 * p.no - p.q - k) / nc;
-  const si = `${pre(k)}hidrógeno ${oxoPrefix(p.no)}${nc > 1 ? GR[nc] : ''}${p.root} (${ROM[x]})`;
+  const si = p.nosi ? null : `${pre(k)}hidrógeno ${oxoPrefix(p.no)}${nc > 1 ? GR[nc] : ''}${p.root} (${ROM[x]})`;
   return { id: 'H' + k + baseId, poly: true, nc, x, si, ...p };
 }
 
@@ -225,6 +242,26 @@ const C = {
     const type = (cs.length >= 3 || as.length >= 3) ? 'sal_triple' : 'sal_doble';
     return mk(type, { cats: cs, ans: as });
   },
+  // sal general de las prácticas: fórmula como la escribe el profe, cationes [[sym,q,n]], aniones [[id,n]], OH y aguas
+  sal(formula, cats, ans, oh = 0, h2o = 0) {
+    const cs = cats.map(([s, q, n]) => [cat(s, q), n || 1]), as = ans.map(([id, n]) => [ion(id), n || 1]);
+    const pos = cs.reduce((t, [i, n]) => t + i.q * n, 0), neg = as.reduce((t, [i, n]) => t + i.q * n, 0) + oh;
+    if (pos !== neg) throw new Error(`cargas no cuadran en ${formula}: +${pos} / −${neg}`);
+    const built = parseFormula(cs.map(([i, n]) => part(i, n)).join('') + (oh ? `(OH)${oh}` : '') + as.map(([i, n]) => part(i, n)).join('') + (h2o ? `·${h2o}H2O` : '')).c;
+    if (!sameAtoms(built, parseFormula(formula).c)) throw new Error('la fórmula no coincide con sus iones: ' + formula);
+    const multi = cs.length >= 3 || as.length >= 3 ? 'sal_triple' : cs.length > 1 || as.length > 1 ? 'sal_doble' : null;
+    const acid = as.some(([i]) => i.nh), hydrox = oh || as.some(([i]) => i.id === 'OH');
+    let groups;
+    if (h2o) groups = ['hidrato', multi || (hydrox ? 'sal_basica' : acid ? 'sal_acida' : null)];
+    else if (oh) groups = ['sal_basica', multi];
+    else if (acid) groups = ['sal_acida', multi];
+    else if (multi) groups = [multi, hydrox ? 'sal_basica' : null];
+    else groups = [as[0][0].poly ? 'oxosal' : 'sal_bin'];
+    groups = groups.filter(Boolean);
+    const c = mk(groups[0], { cats: cs, ans: as, oh, h2o, formula });
+    c.gen = true; c.groups = groups;
+    return c;
+  },
   hidrato(base, n) { return mk('hidrato', { base, h2o: n, cats: base.cats, ans: base.ans, formula: base.formula + '·' + n + 'H2O' }); },
 };
 
@@ -245,7 +282,7 @@ const VULG_DISPLAY = {
 
 /* ===== Nombres por sistema ===== */
 const SYSTEMS = ['NF', 'SA', 'SS', 'SE', 'SI', 'SE/SS', 'SI/SS', 'NV'];
-const SYS_LABEL = { NF: 'Nombre funcional', SA: 'Sistema antiguo', SS: 'Sistema stock', SE: 'Sistema estequiométrico', SI: 'Sistema IUPAC', 'SE/SS': 'Estequiométrico / Stock', 'SI/SS': 'IUPAC / Stock', NV: 'Nombre vulgar' };
+const SYS_LABEL = { NF: 'Nombre funcional', SA: 'Sistema antiguo', SS: 'Sistema stock', SE: 'Sistema estequiométrico', SI: 'Sistema IUPAC', 'SE/SS': 'Estequiométrico / Stock', 'SI/SS': 'IUPAC / Stock', 'SI/SA': 'IUPAC / Antiguo', 'SE/SA': 'Estequiométrico / Antiguo', 'SE/NF': 'Estequiométrico / Funcional', 'SI/NF': 'IUPAC / Funcional', NV: 'Nombre vulgar' };
 const TYPE_LABEL = {
   hidracido: 'Hidrácido', hidruro_m: 'Hidruro metálico', hidruro_nm: 'Hidruro no metálico', oxido_m: 'Óxido metálico',
   oxido_nm: 'Óxido no metálico', peroxido: 'Peróxido', sal_bin: 'Sal binaria', hidroxido: 'Hidróxido', oxoacido: 'Oxoácido',
@@ -270,7 +307,40 @@ function seAnion(a, n) {
   return n > 1 ? [GR[n] + a.name] : [a.name, 'mono' + a.name];
 }
 
+// nombres de las sales generales: sistema de la izquierda para el anión, de la derecha para el catión
+const SYS_SPLIT = { NF: ['NF', 'NF'], SA: ['NF', 'SA'], SS: ['NF', 'SS'], SE: ['SE', 'SE'], SI: ['SI', 'SE'] };
+function genNames(c, sys) {
+  if (sys === 'NV') return VULG_MAP[c.formula] || null;
+  const [aS, cS] = sys.includes('/') ? sys.split('/') : SYS_SPLIT[sys] || [];
+  if (!aS) return null;
+  const byName = l => (l.length > 1 ? l.slice().sort((x, y) => norm(x[0].name).localeCompare(norm(y[0].name))) : l);
+  const cats = byName(c.cats), ans = byName(c.ans);
+  if (cS === 'NF' && cats.some(([i]) => !i.fixed)) return null;
+  if (cS === 'SA' && (cats.every(([i]) => i.fixed) || cats.some(([i]) => !i.fixed && !i.sa))) return null;
+  const parts = [c.oh ? pre(c.oh) + 'hidroxi-' : ''];
+  ans.forEach(([i, n], k) => {
+    if (k) parts.push('-');
+    if (aS === 'SI' && i.si) parts.push(n > 1 ? siAlts(i).map(x => `${ESP[n]} [${x}]`) : siAlts(i));
+    else if (aS === 'SE' || aS === 'SI') parts.push(n > 1 ? GR[n] + i.name : [i.name, 'mono' + i.name]);
+    else parts.push(ans.length > 1 && n > 1 ? [pre(n) + i.name, i.name] : [i.name, pre(n) + i.name]); // con varios aniones, el prefijo evita ambigüedad
+  });
+  // en el antiguo el adjetivo va sin “de” (sulfato férrico); si el primer catión es de carga fija se acepta con y sin “de”
+  parts.push(cS !== 'SA' ? ' de ' : cats[0][0].fixed ? [' de ', ' '] : ' ');
+  cats.forEach(([i, n], k) => {
+    if (k) parts.push('-');
+    if (cS === 'SS') parts.push(i.fixed ? (i.sym === 'NH4' ? i.name : [i.name, ssOf(i)]) : ssOf(i));
+    else if (cS === 'SA') parts.push(i.fixed ? i.name : i.sa);
+    else if (cS === 'SE') parts.push(pre(n) + i.name);
+    else parts.push(i.name);
+  });
+  if (c.h2o) parts.push(` ${GR[c.h2o]}hidratado`);
+  const out = cx(...parts);
+  // el profe escribe “dihidrógenortosilicato”: se muestra así y se acepta también con “oo”
+  return [...new Set(out.map(x => x.replace(/hidrógenoorto/g, 'hidrógenorto')).concat(out))];
+}
+
 function namesIn(c, sys) {
+  if (c.gen) return genNames(c, sys);
   if (sys === 'NV') return VULG_MAP[c.formula] || null;
   const t = c.type;
   if (t === 'hidrato') {
@@ -398,14 +468,16 @@ const PAT = {
 PAT.sal_triple = PAT.sal_doble;
 function patternFor(c, sys) {
   if (sys === 'NV') return PAT.gen.NV;
-  if (c.type === 'hidrato') return PAT.hidrato._ + ' · Sal: ' + patternFor(c.base, sys);
+  if (sys.includes('/') && !PAT.gen[sys]) return 'Sistema de la izquierda para el anión y de la derecha para el catión: ' + sys.split('/').map(x => SYS_LABEL[x]).join(' / ');
+  if (c.type === 'hidrato') return PAT.hidrato._ + (c.base ? ' · Sal: ' + patternFor(c.base, sys) : '');
+  if (c.gen && (c.cats.length > 1 || c.ans.length > 1)) return PAT.sal_doble[sys] || PAT.gen[sys];
   return (PAT[c.type] && PAT[c.type][sys]) || PAT.gen[sys];
 }
 
 const qs = (q, sign) => `${q}${sign}`;
 function chargeNotes(c) {
   const notes = [];
-  if (c.type === 'hidrato') return chargeNotes(c.base);
+  if (c.type === 'hidrato' && c.base) return chargeNotes(c.base);
   const neg = c.ans.reduce((t, [i, n]) => t + i.q * n, 0) + c.oh;
   for (const [ci, nC] of c.cats) {
     if (ci.sym === 'H' && c.type !== 'peroxido') continue;
@@ -531,3 +603,107 @@ const PRAC = {
     [() => C.hidrato(C.salBin('Al', 3, 'Cl'), 3), 'NF', 'f'], [() => C.hidrato(C.salAcida('Na', 1, 'CO3', 1), 2), 'NF', 'f'], [() => C.hidrato(C.oxosal('Mg', 2, 'SO4'), 7), 'NV', 'f'],
   ],
 };
+
+/* Prácticas Nº1 y Nº2 de sales ácidas, básicas, dobles, triples e hidratadas */
+const S = (...a) => () => C.sal(...a);
+PRAC[3].push(
+  // Práctica Nº1 · formulación
+  [S('Au3(OH)2NO3', [['Au', 1, 3]], [['NO3']], 2), 'SA', 'f'],
+  [S('(NH4)3ClSO4', [['NH4', 1, 3]], [['Cl'], ['SO4']]), 'NF', 'f'],
+  [S('Co(H2PO4)3', [['Co', 3]], [['H2PO4', 3]]), 'SA', 'f'],
+  [S('CuCl2·2H2O', [['Cu', 2]], [['Cl', 2]], 0, 2), 'SE', 'f'],
+  [S('Co2(HBiO3)3', [['Co', 3, 2]], [['HBiO3b', 3]]), 'SA', 'f'],
+  [S('Bi(OH)3CO3', [['Bi', 5]], [['CO3']], 3), 'SS', 'f'],
+  [S('(NH4)3BrSO4', [['NH4', 1, 3]], [['Br'], ['SO4']]), 'NF', 'f'],
+  [S('Sr(HCO3)2', [['Sr', 2]], [['HCO3', 2]]), 'NF', 'f'],
+  [S('Ni(C2H3O2)3·3H2O', [['Ni', 3]], [['C2H3O2', 3]], 0, 3), 'SA', 'f'],
+  [S('Ni(HSO4)2', [['Ni', 2]], [['HSO4', 2]]), 'SS', 'f'],
+  [S('Zn(OH)I', [['Zn', 2]], [['I']], 1), 'NF', 'f'],
+  [S('Bi2(OH)4SO4', [['Bi', 3, 2]], [['SO4']], 4), 'SS', 'f'],
+  [S('As(HSe)5', [['As', 5]], [['HSe', 5]]), 'SA', 'f'],
+  [S('AlFe(Cr2O7)3', [['Al', 3], ['Fe', 3]], [['Cr2O7', 3]]), 'SA', 'f'],
+  [S('K2(OH)Cl', [['K', 1, 2]], [['Cl']], 1), 'NF', 'f'],
+  [S('Ge(HPO3)2', [['Ge', 4]], [['HPO3', 2]]), 'SS', 'f'],
+  [S('Cu2(OH)2SO3', [['Cu', 2, 2]], [['SO3']], 2), 'SA', 'f'],
+  [S('Co2(SO4)3·7H2O', [['Co', 3, 2]], [['SO4', 3]], 0, 7), 'SA', 'f'],
+  [S('PtHAsO3', [['Pt', 2]], [['HAsO3']]), 'SS', 'f'],
+  [S('Hg(OH)NO3', [['Hg', 2]], [['NO3']], 1), 'SI/SA', 'f'],
+  [S('CuFe(OH)4', [['Cu', 2], ['Fe', 2]], [['OH', 4]]), 'SA', 'f'],
+  [S('Bi(HSO3)3', [['Bi', 3]], [['HSO3', 3]]), 'SI', 'f'],
+  [S('Li3(OH)2Cl', [['Li', 1, 3]], [['Cl']], 2), 'NF', 'f'],
+  [S('AlNa(CrO4)2', [['Al', 3], ['Na', 1]], [['CrO4', 2]]), 'NF', 'f'],
+  // Práctica Nº1 · nomenclatura
+  [S('NiSO4·6H2O', [['Ni', 2]], [['SO4']], 0, 6), 'SS', 'n'],
+  [S('Cu2(OH)Cl', [['Cu', 1, 2]], [['Cl']], 1), 'SS', 'n'],
+  [S('Ni(H2PO3)3', [['Ni', 3]], [['H2PO3', 3]]), 'SE', 'n'],
+  [S('Ge4F2(PO4)2', [['Ge', 2, 4]], [['F', 2], ['PO4', 2]]), 'SI/SS', 'n'],
+  [S('Bi(HCO3)5', [['Bi', 5]], [['HCO3', 5]]), 'SA', 'n'],
+  [S('NaCa(OH)2Cl', [['Na', 1], ['Ca', 2]], [['Cl']], 2), 'SE/NF', 'n'],
+  [S('Sn(HAsO3)2', [['Sn', 4]], [['HAsO3', 2]]), 'SI/SA', 'n'],
+  [S('KCaCu(NO2)5', [['K', 1], ['Ca', 2], ['Cu', 2]], [['NO2', 5]]), 'SS', 'n'],
+  [S('(NH4)3(OH)S', [['NH4', 1, 3]], [['S']], 1), 'NF', 'n'],
+  [S('ZnSO4·7H2O', [['Zn', 2]], [['SO4']], 0, 7), 'SI', 'n'],
+  [S('AlNi(OH)3BiO3', [['Al', 3], ['Ni', 3]], [['BiO3b']], 3), 'SS', 'n'],
+  [S('Cr(HSO4)3', [['Cr', 3]], [['HSO4', 3]]), 'SS', 'n'],
+  [S('FeNi(IO3)6', [['Fe', 3], ['Ni', 3]], [['IO3', 6]]), 'SE/SS', 'n'],
+  [S('Au2Fe(H2PO3)4', [['Au', 1, 2], ['Fe', 2]], [['H2PO3', 4]]), 'SI', 'n'],
+  [S('Sb2(HPO4)3', [['Sb', 3, 2]], [['HPO4', 3]]), 'SI', 'n'],
+  [S('SnBa(OH)2SO4', [['Sn', 2], ['Ba', 2]], [['SO4']], 2), 'SE/SS', 'n'],
+  [S('PbCO3SO4', [['Pb', 4]], [['CO3'], ['SO4']]), 'SI/SA', 'n'],
+  [S('Li2MnSiO4·4H2O', [['Li', 1, 2], ['Mn', 2]], [['SiO4']], 0, 4), 'SS', 'n'],
+  [S('Fe2(OH)2CrO4', [['Fe', 2, 2]], [['CrO4']], 2), 'SS', 'n'],
+  [S('Ba(HS)2', [['Ba', 2]], [['HS', 2]]), 'NF', 'n'],
+  [S('PbCl3BrO3', [['Pb', 4]], [['Cl', 3], ['BrO3']]), 'SE/SA', 'n'],
+  [S('CoCl2·6H2O', [['Co', 2]], [['Cl', 2]], 0, 6), 'SA', 'n'],
+  [S('CaHg2(SO4)2', [['Ca', 2], ['Hg', 1, 2]], [['SO4', 2]]), 'SS', 'n'],
+  [S('Cd(OH)NO3', [['Cd', 2]], [['NO3']], 1), 'NF', 'n'],
+  // Práctica Nº2 · nomenclatura
+  [S('Cu(OH)IO4', [['Cu', 2]], [['IO4']], 1), 'SA', 'n'],
+  [S('PbO·2H2O', [['Pb', 2]], [['O']], 0, 2), 'SS', 'n'],
+  [S('ZnHBO3', [['Zn', 2]], [['HBO3']]), 'NF', 'n'],
+  [S('TiBrClSO4', [['Ti', 4]], [['Br'], ['Cl'], ['SO4']]), 'SS', 'n'],
+  [S('Au(H2ClO4)3', [['Au', 3]], [['H2ClO4c', 3]]), 'SS', 'n'],
+  [S('VBrClPO4', [['V', 5]], [['Br'], ['Cl'], ['PO4']]), 'SS', 'n'],
+  [S('AlNH4(SO4)2·12H2O', [['Al', 3], ['NH4', 1]], [['SO4', 2]], 0, 12), 'NF', 'n'],
+  [S('Pb(OH)2(NO3)2', [['Pb', 4]], [['NO3', 2]], 2), 'SE/SS', 'n'],
+  [S('PbBrClCO3', [['Pb', 4]], [['Br'], ['Cl'], ['CO3']]), 'SS', 'n'],
+  [S('CoNH4PO4', [['Co', 2], ['NH4', 1]], [['PO4']]), 'SA', 'n'],
+  [S('In(OH)SO4', [['In', 3]], [['SO4']], 1), 'NF', 'n'],
+  [S('CaClClO', [['Ca', 2]], [['Cl'], ['ClO']]), 'NF', 'n'],
+  [S('Fe(OH)CO3', [['Fe', 3]], [['CO3']], 1), 'SI/SA', 'n'],
+  [S('Ni(NH4)2(SO4)2·6H2O', [['Ni', 2], ['NH4', 1, 2]], [['SO4', 2]], 0, 6), 'SE', 'n'],
+  [S('Al(HSeO4)3', [['Al', 3]], [['HSeO4', 3]]), 'SI/NF', 'n'],
+  [S('Na2S2O3·5H2O', [['Na', 1, 2]], [['S2O3']], 0, 5), 'NF', 'n'],
+  [S('Al(OH)Br2', [['Al', 3]], [['Br', 2]], 1), 'NF', 'n'],
+  [S('AuNaCl4', [['Au', 3], ['Na', 1]], [['Cl', 4]]), 'SE/SS', 'n'],
+  [S('KHMnO4', [['K', 1]], [['HMnO4b']]), 'NF', 'n'],
+  [S('CaFe(CO3)2', [['Ca', 2], ['Fe', 2]], [['CO3', 2]]), 'SI/SS', 'n'],
+  [S('FeK(SO4)2·12H2O', [['Fe', 3], ['K', 1]], [['SO4', 2]], 0, 12), 'SI/SS', 'n'],
+  [S('CaHPO4·3H2O', [['Ca', 2]], [['HPO4']], 0, 3), 'NF', 'n'],
+  [S('Cd(OH)I', [['Cd', 2]], [['I']], 1), 'NF', 'n'],
+  // Práctica Nº2 · formulación
+  [S('Mg(OH)IO2', [['Mg', 2]], [['IO2']], 1), 'NF', 'f'],
+  [S('KMgCl3·6H2O', [['K', 1], ['Mg', 2]], [['Cl', 3]], 0, 6), 'NF', 'f'],
+  [S('CaH2SiO4', [['Ca', 2]], [['H2SiO4']]), 'NF', 'f'],
+  [S('AlBrCO3', [['Al', 3]], [['Br'], ['CO3']]), 'NF', 'f'],
+  [S('Zn(OH)NO3', [['Zn', 2]], [['NO3']], 1), 'NF', 'f'],
+  [S('AlRb(SO3)2·6H2O', [['Al', 3], ['Rb', 1]], [['SO3', 2]], 0, 6), 'NF', 'f'],
+  [S('Fe(HCr2O7)3', [['Fe', 3]], [['HCr2O7', 3]]), 'SA', 'f'],
+  [S('SnClFSO4', [['Sn', 4]], [['Cl'], ['F'], ['SO4']]), 'SA', 'f'],
+  [S('Sn(OH)ClO3', [['Sn', 2]], [['ClO3']], 1), 'SI', 'f'],
+  [S('MoClFSO4', [['Mo', 4]], [['Cl'], ['F'], ['SO4']]), 'SS', 'f'],
+  [S('NaHS', [['Na', 1]], [['HS']]), 'NF', 'f'],
+  [S('Al2(SO4)3·18H2O', [['Al', 3, 2]], [['SO4', 3]], 0, 18), 'NF', 'f'],
+  [S('Ni2(OH)4SO3', [['Ni', 3, 2]], [['SO3']], 4), 'SS', 'f'],
+  [S('ZrBrCO3Cl', [['Zr', 4]], [['Br'], ['CO3'], ['Cl']]), 'NF', 'f'],
+  [S('Na2SO4·3H2O', [['Na', 1, 2]], [['SO4']], 0, 3), 'NF', 'f'],
+  [S('Ni2(HPO3)3', [['Ni', 3, 2]], [['HPO3', 3]]), 'SS', 'f'],
+  [S('NH4HCO3', [['NH4', 1]], [['HCO3']]), 'NF', 'f'],
+  [S('CaLi2SiO4·4H2O', [['Ca', 2], ['Li', 1, 2]], [['SiO4']], 0, 4), 'NF', 'f'],
+  [S('Na6ClF(SO4)2', [['Na', 1, 6]], [['Cl'], ['F'], ['SO4', 2]]), 'NF', 'f'],
+  [S('Au(OH)2Cl', [['Au', 3]], [['Cl']], 2), 'SA', 'f'],
+  [S('NH4Fe(SO4)2·12H2O', [['NH4', 1], ['Fe', 3]], [['SO4', 2]], 0, 12), 'SA', 'f'],
+  [S('Ca(OH)NO3', [['Ca', 2]], [['NO3']], 1), 'NF', 'f'],
+  [S('Ca3BrCl(CO3)2', [['Ca', 2, 3]], [['Br'], ['Cl'], ['CO3', 2]]), 'NF', 'f'],
+  [S('LiHTe', [['Li', 1]], [['HTe']]), 'NF', 'f'],
+);
