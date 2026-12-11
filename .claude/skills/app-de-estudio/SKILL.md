@@ -18,6 +18,8 @@ Mientras lees, separa tres cosas:
 - **Las reglas y procedimientos** (cómo clasificar, cómo resolver, patrones): será la teoría.
 - **Los ejercicios de las hojas de práctica**: serán preguntas "de tu práctica" y la prueba de que el motor responde bien.
 
+**No menciones las fuentes dentro de la app.** Nada de notas como "según la página 147 del libro", "ejemplo de la PPT", "como dice la profesora", "de tu hoja", "Participa 5.18" o un pie de página con las fuentes. El contenido se presenta directo; los ejercicios de las hojas pueden llevar su número (5.61b) para que el estudiante los ubique, pero sin página ni origen. Las fuentes solo van en el README del repo.
+
 Respeta las convenciones del profe aunque difieran de un libro estándar, porque así lo van a evaluar. Si encuentras un error claro en la guía (cargas que no cuadran, un nombre mal escrito), corrígelo en la app y avísale al estudiante qué cambiaste y por qué. Si la guía es ambigua, elige una interpretación, aplícala de forma consistente y díselo para que lo confirme con su profe.
 
 ## 2. Preguntar antes de construir
