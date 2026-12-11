@@ -70,8 +70,10 @@ src/app.js       vistas e interacción
 build.py         genera index.html completo + un fragmento para el link de Claude
 ```
 
+**Siempre envíale el archivo HTML.** Cuando la app esté lista, y después de cada cambio, compila y mándale al estudiante el `index.html` completo (un solo archivo, con todo adentro) como archivo adjunto, para que él mismo lo suba a su página. Esto va además de los links, no en su lugar: no des la app por entregada sin haberle enviado el HTML.
+
 Publica en tres lugares y, en cada cambio posterior, actualiza los tres: link de Claude, commit + push a GitHub y Vercel (que publica solo al recibir el push). Lee `references/publicacion.md` antes de crear el repo o conectar Vercel: ahí están los pasos que tiene que hacer el estudiante y los errores que ya ocurrieron (falta de viewport, Analytics que no contaba, el pull request del Vercel Agent).
 
 ## 6. Después de publicar
 
-Pídele que la abra en su teléfono y te mande una captura. Ajusta lo que vea raro. Cada cambio: compila, prueba en tamaño de teléfono, publica en el link de Claude, haz commit con un mensaje que describa el cambio en su idioma y haz push. Al terminar, dile qué cambió, en qué links ya está y cuánto tarda Vercel.
+Pídele que la abra en su teléfono y te mande una captura. Ajusta lo que vea raro. Cada cambio: compila, prueba en tamaño de teléfono, publica en el link de Claude, haz commit con un mensaje que describa el cambio en su idioma y haz push. Al terminar, envíale el `index.html` actualizado como archivo y dile qué cambió, en qué links ya está y cuánto tarda Vercel.
