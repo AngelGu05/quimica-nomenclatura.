@@ -78,4 +78,25 @@ Publica en tres lugares y, en cada cambio posterior, actualiza los tres: link de
 
 ## 6. Después de publicar
 
-Pídele que la abra en su teléfono y te mande una captura. Ajusta lo que vea raro. Cada cambio: compila, prueba en tamaño de teléfono, publica en el link de Claude, haz commit con un mensaje que describa el cambio en su idioma y haz push. Al terminar, envíale el `index.html` actualizado como archivo y dile qué cambió, en qué links ya está y cuánto tarda Vercel.
+Pídele que la abra en su teléfono y te mande una captura. Ajusta lo que vea raro. Cada cambio: compila, prueba en tamaño de teléfono, publica en el link de Claude, haz commit con un mensaje que describa el cambio en su idioma y haz push. Al terminar, envíale el `index.html` actualizado como archivo (y `preguntas-ebullo.txt` si cambió el contenido) y dile qué cambió, en qué links ya está y cuánto tarda Vercel.
+
+## 7. Preguntas para Ebullo (portal escolar)
+
+Cuando la app esté lista, genera unas 100 preguntas y respuestas del tema para que el estudiante las cargue en su portal escolar (repo `AngelGu05/aula-ciencias`). Ahí la mascota Ebullo responde las dudas de cada lección comparando lo que escribe el alumno con estas preguntas guardadas (por palabras, sin IA). Se pegan en *Admin → la lección → Preguntas → pegar en bloque*.
+
+Formato exacto (lo lee `leerBloque` en `lib/dudas-match.ts`), con una línea en blanco entre preguntas:
+
+```
+P: ¿Qué es la electronegatividad?
+O: qué es la EN; definición de electronegatividad
+R: Es la capacidad de un átomo para atraer los electrones de un enlace...
+```
+
+- `P:` la pregunta como la haría un alumno (máximo 300 caracteres).
+- `O:` otras formas de preguntar lo mismo, separadas por `;`. Ponlas siempre: con ellas Ebullo encuentra la pregunta aunque el alumno use otras palabras (sinónimos, abreviaturas como EI o EN, "grupo 7A").
+- `R:` la respuesta (máximo 4000 caracteres). Puede seguir en varias líneas (pasos 1., 2., 3. o viñetas •), pero ninguna línea de la respuesta puede empezar con `P:`, `O:` o `R:` (ni con `P.`, `O)`, `R-`), porque se leería como una pregunta nueva.
+- Cubre todo: cada definición, cada tendencia (hacia dónde aumenta y por qué), máximos y mínimos, excepciones, "cómo comparo / cómo ordeno" con un ejemplo, diferencias entre conceptos que se confunden, unidades y cómo usar la app. Respuestas cortas y sencillas, en el mismo lenguaje de la app.
+- Sin fuentes (regla de la sección 1) y con los mismos datos y criterios que la app, para que no se contradigan.
+- El portal acepta hasta 200 por carga. Antes de entregarlo, comprueba con un script que el archivo se lee como `leerBloque`: cuenta las preguntas, revisa que ninguna quede vacía o pase los límites y que no haya repetidas.
+
+Guárdalo como `preguntas-ebullo.txt` en la carpeta de la app, haz commit y push, y **envíaselo como archivo adjunto** junto con el `index.html`, diciéndole dónde pegarlo.
