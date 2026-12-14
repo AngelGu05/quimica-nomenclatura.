@@ -14,7 +14,7 @@ let store = { cards: {}, prac: {}, types: {}, vulg: { ok: 0, tot: 0 } };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = { ...store, ...s }; } catch (e) { }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { } }
 
-/* ---------- Datos de tarjetas (lista del profe) ---------- */
+/* ---------- Datos de tarjetas (lista de números de oxidación) ---------- */
 const FIXED_LIST = ['H', 'Be', 'Al', 'Si', 'Li', 'Mg', 'B', 'Zr', 'Na', 'Ca', 'Ga', 'Hf', 'K', 'Sr', 'In', 'Rb', 'Ba', 'Y', 'Cs', 'Zn', 'Sc', 'Fr', 'Cd', 'Ag'];
 const VAR_LIST = ['Hg', 'Au', 'Cu', 'Ni', 'C', 'Ge', 'Fe', 'Co', 'Pt', 'Pb', 'Sn', 'N', 'P', 'Bi', 'As', 'Sb'];
 const AN_LIST = ['F', 'Cl', 'Br', 'I', 'H', 'O', 'S', 'Se', 'Te', 'N', 'P', 'As', 'Sb', 'C', 'Si'];
@@ -41,7 +41,7 @@ const DECKS = {
         ...['Cl', 'Br', 'I'].flatMap(s => EL[s].ox.map(q => CARD(`cm:${s}${q}`, cap(EL[s].sa[q]), ionH(s, q, '+'), { hue: 'cat', note: EL[s].n }))),
         ...['V', 'Mn', 'Mo', 'Cr', 'S', 'Se', 'Te'].map(s => CARD('ce:' + s, `${cap(EL[s].n)} (${s})`,
           EL[s].ox.map(q => `<span class="st">${q}+</span>`).join(' '),
-          { hue: 'cat', oneWay: true, note: EL[s].sa ? EL[s].ox.map(q => EL[s].sa[q]).join(' · ') : 'en tu guía se nombra con Stock' })),
+          { hue: 'cat', oneWay: true, note: EL[s].sa ? EL[s].ox.map(q => EL[s].sa[q]).join(' · ') : 'se nombra en sistema Stock' })),
       ],
       'Aniones': AN_LIST.map(s => CARD('an:' + s, cap(MONO_AN[s].name), ionH(s, MONO_AN[s].q, '−'), { hue: 'an' })),
     },
@@ -82,9 +82,9 @@ function viewHome() {
   const weak = Object.entries(store.types).filter(([, o]) => o.tot >= 3).map(([t, o]) => [t, o.ok / o.tot]).sort((a, b) => a[1] - b[1]).slice(0, 3).filter(x => x[1] < 0.8);
   view().innerHTML = `
   <section class="hero">
-    <p class="eyebrow">Química inorgánica · guía 2026</p>
+    <p class="eyebrow">Química inorgánica</p>
     <h1>Nomenclatura química</h1>
-    <p class="lede">Aprende los iones, repasa las reglas de cada sistema y practica nombrar y formular con ejercicios de tus hojas y otros nuevos.</p>
+    <p class="lede">Iones, reglas de nomenclatura y práctica para nombrar y formular compuestos inorgánicos.</p>
     <div class="hero-tiles">${ptile(1, 'H', 'Hidrógeno', 'teo')}${ptile(6, 'C', 'Carbono', 'ink')}${ptile(8, 'O', 'Oxígeno', 'ion')}${ptile(11, 'Na', 'Sodio', 'vul')}${ptile(16, 'S', 'Azufre', 'gold')}${ptile(17, 'Cl', 'Cloro', 't2')}${ptile(26, 'Fe', 'Hierro', 'cat')}</div>
   </section>
   <section class="tiles">
@@ -119,7 +119,7 @@ function viewHome() {
       <li><b>Teoría:</b> lee el patrón de cada sistema (SA, SS, SE, NF, SI) con ejemplos resueltos.</li>
       <li><b>Práctica:</b> elige el tema y si quieres nombrar, formular o ambos. Si te equivocas, la app te explica el paso a paso.</li>
     </ol>
-    <p class="muted small">Tu progreso se guarda solo en este dispositivo y navegador. Toca el fondo para provocar una reacción.</p>
+    <p class="muted small">El progreso se guarda en este dispositivo y navegador. Toca el fondo para provocar una reacción.</p>
     <div class="switch"><span>Fondo animado</span><button class="btn" id="fx-toggle" aria-pressed="${FX.on}">${FX.on ? 'Sí' : 'No'}</button></div>
   </section>`;
   $('#fx-toggle').onclick = () => { FX.setOn(!FX.on); viewHome(); };
@@ -409,15 +409,15 @@ function theory3() {
 const THEORY_TABS = [
   ['base', 'Lo básico', theoryBasics, 'Clasificación, sistemas, prefijos y cargas'],
   ['t1', '1 · Binarios', theory1, 'Hidrácidos, hidruros, óxidos, peróxidos y sales binarias'],
-  ['t2', '2 · Oxosales, oxoácidos e hidróxidos', theory2, 'Los ternarios'],
-  ['t3', '3 · Sales ácidas, básicas, dobles e hidratadas', theory3, 'Las sales especiales'],
+  ['t2', '2 · Oxosales, oxoácidos e hidróxidos', theory2, 'Compuestos ternarios'],
+  ['t3', '3 · Sales ácidas, básicas, dobles e hidratadas', theory3, 'Sales ácidas, básicas, dobles, triples e hidratadas'],
 ];
 let theoryTab = 'base';
 function viewTheory() {
   const tab = THEORY_TABS.find(t => t[0] === theoryTab);
   view().innerHTML = `
   <section class="page-head"><div><p class="eyebrow">Sección 2</p><h1>Teoría</h1>
-    <p class="lede">Resumen de tu guía: cómo reconocer cada grupo funcional y el patrón para nombrarlo en cada sistema.</p></div>${ptile(2, 'Te', 'Teoría')}</section>
+    <p class="lede">Cómo reconocer cada grupo funcional y el patrón para nombrarlo en cada sistema.</p></div>${ptile(2, 'Te', 'Teoría')}</section>
   <div class="tabs" role="tablist">${THEORY_TABS.map(([k, l]) => `<button role="tab" aria-selected="${k === theoryTab}" data-t="${k}">${l}</button>`).join('')}</div>
   <p class="tab-sub muted">${tab[3]}</p>
   <div class="theory" data-tema="${theoryTab}">${tab[2]()}</div>
@@ -463,11 +463,11 @@ function viewPractice() {
   renderSetup();
 }
 function renderSetup() {
-  const temas = [['1', 'Binarios', 'Hidrácidos, hidruros, óxidos, peróxidos, sales binarias'], ['2', 'Oxosales, oxoácidos e hidróxidos', 'Los ternarios'],
-    ['3', 'Sales ácidas, básicas, dobles e hidratadas', 'El tema que faltaba'], ['mix', 'Todo mezclado', 'Los tres temas juntos']];
+  const temas = [['1', 'Binarios', 'Hidrácidos, hidruros, óxidos, peróxidos, sales binarias'], ['2', 'Oxosales, oxoácidos e hidróxidos', 'Compuestos ternarios'],
+    ['3', 'Sales ácidas, básicas, dobles e hidratadas', 'Incluye sales triples y sistemas combinados'], ['mix', 'Todo mezclado', 'Los tres temas juntos']];
   view().innerHTML = `
   <section class="page-head"><div><p class="eyebrow">Sección 3</p><h1>Práctica</h1>
-    <p class="lede">Como en tus hojas: te doy la fórmula y el sistema (o el nombre) y tú completas lo demás, incluido el grupo funcional.</p></div>${ptile(3, 'Pr', 'Práctica')}</section>
+    <p class="lede">Escribe el nombre en el sistema indicado o la fórmula del compuesto, y clasifícalo en su grupo funcional.</p></div>${ptile(3, 'Pr', 'Práctica')}</section>
   <div class="setup">
     <fieldset><legend>Tema</legend><div class="opt-grid">
       ${temas.map(([k, t, s]) => { const p = pct(store.prac[k]); return `<button class="opt" aria-pressed="${pracCfg.tema === k}" data-tema="${k}">
@@ -483,7 +483,7 @@ function renderSetup() {
     <fieldset><legend>Preguntas</legend><div class="seg">
       ${[10, 20, 30].map(n => `<button data-pn="${n}" aria-selected="${pracCfg.n === n}">${n}</button>`).join('')}</div></fieldset>
     <button class="btn primary big" id="start">Empezar</button>
-    <p class="small muted">Cerca de un tercio de las preguntas sale de tus prácticas (marcadas “De tu práctica”); el resto se inventa con los iones de tu lista.</p>
+    <p class="small muted">Incluye ejercicios de las prácticas de clase (marcados “Práctica de clase”) y ejercicios generados con la lista de iones.</p>
   </div>`;
   $$('[data-tema]').forEach(b => b.onclick = () => { pracCfg.tema = b.dataset.tema; renderSetup(); });
   $$('[data-pm]').forEach(b => b.onclick = () => { pracCfg.mode = b.dataset.pm; renderSetup(); });
@@ -527,7 +527,7 @@ function renderQuestion() {
   </div>
   <article class="qcard">
     <div class="q-tags"><span class="sys-tag big" title="${esc(SYS_LABEL[sysName])}">${sysName}</span>
-      <span class="tag">${q.mode === 'n' ? 'Nombrar' : 'Formular'}</span>${q.prac ? '<span class="tag prac">De tu práctica</span>' : ''}</div>
+      <span class="tag">${q.mode === 'n' ? 'Nombrar' : 'Formular'}</span>${q.prac ? '<span class="tag prac">Práctica de clase</span>' : ''}</div>
     ${prompt}
     ${input}
     <fieldset class="groups"><legend class="lbl">Grupo funcional</legend>
@@ -641,7 +641,7 @@ let vulgTab = 'cards', vq = null, vulgDir = 'n2s';
 function viewVulg() {
   view().innerHTML = `
   <section class="page-head"><div><p class="eyebrow">Sección 4</p><h1>Nombres vulgares</h1>
-    <p class="lede">La tabla de nombres comunes de tu guía. No siguen reglas: hay que memorizarlos.</p></div>${ptile(4, 'Nv', 'Vulgares')}</section>
+    <p class="lede">Nombres comunes de compuestos inorgánicos. No siguen las reglas de nomenclatura y se memorizan.</p></div>${ptile(4, 'Nv', 'Vulgares')}</section>
   <div class="seg">
     <button data-vt="cards" aria-selected="${vulgTab === 'cards'}">Tarjetas</button>
     <button data-vt="quiz" aria-selected="${vulgTab === 'quiz'}">Quiz</button>
@@ -650,8 +650,7 @@ function viewVulg() {
       <select id="vulg-dir">
         <option value="n2s">Nombre → fórmula</option><option value="s2n">Fórmula → nombre</option><option value="mix">Mezclado</option>
       </select></label></div>` : ''}
-  <div id="vulg-stage"></div>
-  <p class="small muted">Nota: tu guía pone “yeso” junto al CaCO<sub>3</sub>. Aquí se respeta, pero en muchos libros el yeso es CaSO<sub>4</sub>·2H<sub>2</sub>O.</p>`;
+  <div id="vulg-stage"></div>`;
   $$('[data-vt]').forEach(b => b.onclick = () => { vulgTab = b.dataset.vt; vq = null; viewVulg(); });
   const st = $('#vulg-stage');
   if (vulgTab === 'cards') {

@@ -16,7 +16,7 @@ Lee todos los archivos que suba (Word, PDF, imágenes). Para un `.docx` basta co
 Mientras lees, separa tres cosas:
 - **Lo que hay que memorizar** (listas, símbolos, fechas, vocabulario, fórmulas): será el mazo de tarjetas.
 - **Las reglas y procedimientos** (cómo clasificar, cómo resolver, patrones): será la teoría.
-- **Los ejercicios de las hojas de práctica**: serán preguntas "de tu práctica" y la prueba de que el motor responde bien.
+- **Los ejercicios de las hojas de práctica**: serán preguntas marcadas "Práctica de clase" y la prueba de que el motor responde bien.
 
 **No menciones las fuentes dentro de la app.** Nada de notas como "según la página 147 del libro", "ejemplo de la PPT", "como dice la profesora", "de tu hoja", "Participa 5.18" o un pie de página con las fuentes. El contenido se presenta directo; los ejercicios de las hojas pueden llevar su número (5.61b) para que el estudiante los ubique, pero sin página ni origen. Las fuentes solo van en el README del repo.
 
@@ -53,14 +53,22 @@ Corrige con tolerancia: ignora mayúsculas, tildes, espacios y signos; acepta va
 
 Ejecuta el motor en Node con cada ejercicio de las hojas y compara con lo que espera el profe; imprime la tabla completa y revísala. Genera también varios ejercicios aleatorios de cada tipo y léelos. Corrige el motor hasta que todo cuadre. Este paso es el que evita que el estudiante memorice algo mal.
 
-## 4. Diseño
+## 4. Textos de la app: tono profesional
+
+La app tiene que verse como un producto terminado, no como una conversación. En la interfaz:
+- Sin notas ni comentarios hacia el estudiante: nada de "según tu profe", "según tu guía", "tus hojas", "aquí se respeta…", "Nota: …" ni frases informales como "el tema que faltaba".
+- Títulos y descripciones neutros y descriptivos ("Compuestos ternarios", "Incluye sales triples y sistemas combinados").
+- Etiquetas formales: los ejercicios de las hojas se marcan "Práctica de clase".
+- Las decisiones sobre la guía (errores corregidos, interpretaciones, diferencias con los libros) se explican al estudiante en el chat, nunca dentro de la app.
+
+## 5. Diseño
 
 - **Teléfono primero.** Barra de navegación fija abajo con íconos en pantallas angostas; tablas de teoría convertidas en fichas apiladas; pestañas y chips que se deslizan de lado; botones de al menos 44 px; campos de texto de 16 px o más (en iPhone evita el zoom). Prueba a 360 y 390 px de ancho y comprueba que no haya desplazamiento horizontal.
 - **Color con sentido.** Un color por sección y por tema, usado en el menú, botones, encabezados y tablas; versión clara y oscura.
 - **Detalles de la materia** como decoración: en química fueron casillas de la tabla periódica con número atómico real y un fondo de átomos que se enlazan.
 - **Fondo reactivo (opcional, gustó mucho):** un `<canvas>` detrás del contenido con elementos de la materia que flotan, siguen el dedo y "reaccionan" al tocar el fondo; otro canvas encima solo para los efectos de acierto (verde) y error (rojo), para que se vean sobre las tarjetas. Pausa la animación cuando la página no está visible, respeta "reducir movimiento" y pon un interruptor para apagarla.
 
-## 5. Archivos y publicación
+## 6. Archivos y publicación
 
 Organiza el código así (plantilla de compilación en `assets/build.py`):
 
@@ -76,7 +84,7 @@ build.py         genera index.html completo + un fragmento para el link de Claud
 
 Publica en tres lugares y, en cada cambio posterior, actualiza los tres: link de Claude, commit + push a GitHub y Vercel (que publica solo al recibir el push). Lee `references/publicacion.md` antes de crear el repo o conectar Vercel: ahí están los pasos que tiene que hacer el estudiante y los errores que ya ocurrieron (falta de viewport, Analytics que no contaba, el pull request del Vercel Agent).
 
-## 6. Después de publicar
+## 7. Después de publicar
 
 Pídele que la abra en su teléfono y te mande una captura. Ajusta lo que vea raro. Cada cambio: compila, prueba en tamaño de teléfono, publica en el link de Claude, haz commit con un mensaje que describa el cambio en su idioma y haz push. Al terminar, envíale el `index.html` actualizado como archivo (y `preguntas-ebullo.txt` si cambió el contenido) y dile qué cambió, en qué links ya está y cuánto tarda Vercel.
 

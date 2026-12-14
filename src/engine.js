@@ -242,7 +242,7 @@ const C = {
     const type = (cs.length >= 3 || as.length >= 3) ? 'sal_triple' : 'sal_doble';
     return mk(type, { cats: cs, ans: as });
   },
-  // sal general de las prácticas: fórmula como la escribe el profe, cationes [[sym,q,n]], aniones [[id,n]], OH y aguas
+  // sal general de las prácticas de clase: fórmula tal como aparece en la hoja, cationes [[sym,q,n]], aniones [[id,n]], OH y aguas
   sal(formula, cats, ans, oh = 0, h2o = 0) {
     const cs = cats.map(([s, q, n]) => [cat(s, q), n || 1]), as = ans.map(([id, n]) => [ion(id), n || 1]);
     const pos = cs.reduce((t, [i, n]) => t + i.q * n, 0), neg = as.reduce((t, [i, n]) => t + i.q * n, 0) + oh;
@@ -335,7 +335,7 @@ function genNames(c, sys) {
   });
   if (c.h2o) parts.push(` ${GR[c.h2o]}hidratado`);
   const out = cx(...parts);
-  // el profe escribe “dihidrógenortosilicato”: se muestra así y se acepta también con “oo”
+  // se muestra “dihidrógenortosilicato” y se acepta también con “oo”
   return [...new Set(out.map(x => x.replace(/hidrógenoorto/g, 'hidrógenorto')).concat(out))];
 }
 
@@ -556,7 +556,7 @@ function genMulti(kind) {
 }
 function randomCompound(type) { return GEN[type](); }
 
-/* ===== Ejercicios tomados de las prácticas del profe ===== */
+/* ===== Ejercicios tomados de las prácticas de clase ===== */
 const PRAC = {
   1: [
     [() => C.hidracido('S'), 'NF', 'n'], [() => C.salBin('Sn', 4, 'Se'), 'SS', 'n'], [() => C.hidruro('Mg'), 'NF', 'n'], [() => C.oxido('Se', 2), 'SS', 'n'],
