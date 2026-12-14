@@ -1,0 +1,507 @@
+P: ¿Cómo uso las tarjetas de iones?
+O: cómo funcionan las flashcards; tarjetas de la app; cómo estudio los iones en la app; voltear tarjeta
+R: En la sección Iones elige un mazo (por ejemplo, Cationes de carga fija) y la dirección: nombre → ion, ion → nombre o mezclado. Toca la tarjeta para voltearla y marca "Me la sabía" o "No me la sabía". Las que no te sabías vuelven a salir unas tarjetas después, hasta que las domines.
+
+P: ¿Cómo funciona la práctica de la app?
+O: cómo practico; zona de práctica; cómo hago los ejercicios; modo nombrar y formular
+R: En Práctica elige el tema (1, 2, 3 o todo mezclado), qué practicar (nombrar, formular o las dos) y cuántas preguntas. En cada pregunta escribe el nombre o la fórmula y elige el grupo funcional. Al comprobar, la app te muestra la respuesta correcta, el paso a paso y el patrón del sistema. Al final puedes repetir solo las que fallaste.
+
+P: ¿Cómo escribo una fórmula en la app?
+O: teclado químico; cómo uso el teclado de la app; cómo pongo subíndices; cómo escribo Fe2(SO4)3; cómo escribo el punto del hidrato
+R: Usa el teclado químico: toca los símbolos de los elementos, los números, los paréntesis y el punto (·) de los hidratos. Los números se ven como subíndices mientras escribes. Escribe los símbolos con la mayúscula correcta: Co es cobalto y CO es carbono con oxígeno.
+
+P: ¿La app me cuenta mal si no pongo tildes o mayúsculas en el nombre?
+O: importan las tildes; puedo escribir sin acentos; puedo poner números en vez de romanos; hierro (3)
+R: No. Al nombrar, la app ignora tildes, mayúsculas y espacios, y acepta números normales en lugar de romanos: "hierro (3)" vale igual que "hierro (III)". Lo que sí importa es el sistema pedido y el grupo funcional.
+
+P: ¿Dónde se guarda mi progreso en la app?
+O: se guarda lo que hago; pierdo mi progreso; progreso de tarjetas
+R: El progreso (tarjetas que ya te sabes y aciertos por tema) se guarda en tu dispositivo y en ese navegador. Si cambias de teléfono o de navegador, empieza de cero.
+
+P: ¿Qué es un grupo funcional?
+O: definición de grupo funcional; función química
+R: Es un átomo o grupo de átomos que le da sus propiedades principales a un conjunto de compuestos. Por ejemplo, el ion OH⁻ hace que un compuesto sea un hidróxido. Al conjunto de compuestos con comportamiento parecido se le llama función química.
+
+P: ¿Qué son los compuestos binarios, ternarios y cuaternarios?
+O: diferencia entre binario y ternario; cuántos elementos tiene un compuesto binario; compuesto cuaternario
+R: Se clasifican por la cantidad de elementos distintos:
+• Binarios: 2 elementos (NaCl, H₂S, CaO).
+• Ternarios: 3 elementos (NaOH, H₂SO₄, KNO₃).
+• Cuaternarios: 4 o más (NaHCO₃, sales dobles).
+Ojo: un ion poliatómico aporta varios elementos.
+
+P: ¿Cómo clasifico un compuesto?
+O: cómo sé qué tipo de compuesto es; cómo identifico el grupo funcional; árbol para clasificar
+R: 1. Cuenta los elementos.
+2. Binario: con O y metal es óxido metálico (o peróxido si sobra oxígeno); con O y no metal, óxido no metálico; con H escrito primero y F, Cl, Br, I, S, Se o Te, hidrácido; con H al final, hidruro; metal + no metal sin O ni H, sal binaria.
+3. Ternario: termina en OH, hidróxido; empieza con H + ion con oxígeno, oxoácido; metal o NH₄ + ion con oxígeno, oxosal.
+4. Si el anión tiene H es sal ácida; si hay OH y otro anión, sal básica; con 2 cationes o 2 aniones, sal doble (3, triple); con ·nH₂O, sal hidratada.
+
+P: ¿Cuáles son los sistemas de nomenclatura?
+O: sistemas para nombrar compuestos; qué significan SA SS SE NF SI NV; siglas de nomenclatura
+R: • SA: sistema antiguo o tradicional (-oso / -ico).
+• SS: sistema stock (carga en números romanos).
+• SE: sistema estequiométrico (prefijos griegos).
+• NF: nombre funcional (para iones de carga fija y para ácidos).
+• SI: sistema IUPAC (prefijo-oxo + anión en -ato + estado de oxidación).
+• NV: nombre vulgar o común.
+
+P: ¿Cómo funciona el sistema antiguo (SA)?
+O: sistema tradicional; terminación oso e ico; diferencia entre oso e ico; oso o ico; cuándo se usa oso; cuándo se usa ico
+R: Se usa con cationes de carga variable. La carga menor termina en -oso y la mayor en -ico. Ejemplo: Fe²⁺ ferroso y Fe³⁺ férrico, así FeCl₂ es cloruro ferroso y FeCl₃ cloruro férrico. El adjetivo va sin "de".
+
+P: ¿Cuándo se usa hipo y per en el sistema antiguo?
+O: hipo oso per ico; elementos con cuatro cargas; hipocloroso perclórico
+R: Cuando un elemento tiene 3 o 4 cargas. Cloro, bromo y yodo: 1+ hipo…-oso, 3+ -oso, 5+ -ico, 7+ per…-ico (hipocloroso, cloroso, clórico, perclórico). Azufre, selenio y telurio: 2+ hipo…-oso, 4+ -oso, 6+ -ico (hiposulfuroso, sulfuroso, sulfúrico).
+
+P: ¿Cómo funciona el sistema stock (SS)?
+O: números romanos en el nombre; stock; carga en romano
+R: Se escribe la carga del catión en números romanos, entre paréntesis, después de su nombre. Ejemplo: FeCl₃ es cloruro de hierro (III) y Cu₂SO₄ es sulfato de cobre (I). Se usa con cationes de carga variable.
+
+P: ¿Cómo funciona el sistema estequiométrico (SE)?
+O: prefijos griegos; sistema estequiométrico ejemplos; cuándo se escribe mono
+R: Usa prefijos griegos para decir cuántos átomos o iones hay de cada parte: mono, di, tri, tetra, penta, hexa, hepta… Ejemplos: N₂O₃ trióxido de dinitrógeno; FeCl₂ dicloruro de hierro; Co₂(CO₃)₃ tricarbonato de dicobalto. "Mono" casi nunca se escribe, salvo en óxidos como monóxido de azufre (SO).
+
+P: ¿Qué es el nombre funcional (NF)?
+O: sistema funcional; cuándo se usa el nombre funcional; NF
+R: Se usa cuando el catión tiene una sola carga (carga fija): anión de catión, sin números romanos. Ejemplos: NaCl cloruro de sodio, K₂S sulfuro de potasio, Cd(OH)₂ hidróxido de cadmio. También es el sistema para nombrar ácidos: ácido clorhídrico, ácido sulfúrico.
+
+P: ¿Cómo funciona el sistema IUPAC (SI)?
+O: sistema IUPAC; tetraoxo sulfato; cómo nombro con oxo
+R: Combina stock y estequiométrico:
+1. Prefijo griego + "oxo" según los oxígenos (monoxo, dioxo, trioxo, tetraoxo…).
+2. Raíz del elemento central terminada siempre en -ato.
+3. Estado de oxidación del elemento central en romano.
+4. "de" + prefijo + catión.
+Ejemplo: H₂MnO₄ tetraoxomanganato (VI) de dihidrógeno.
+
+P: ¿Qué son los sistemas combinados como SE/SS o SI/SA?
+O: sistema combinado; SE/SS; SI/SS; SI/NF; qué significa la barra en el sistema
+R: El sistema de la izquierda se usa para el anión y el de la derecha para el catión. Ejemplos: Fe(OH)SO₄ en SE/SS es hidroxi-sulfato de hierro (III); Fe(OH)CO₃ en SI/SA es hidroxi-trioxocarbonato (IV) férrico.
+
+P: ¿Cuáles son los prefijos griegos?
+O: mono di tri tetra; prefijos de cantidad; qué prefijo es 12; octadeca
+R: 1 mono, 2 di, 3 tri, 4 tetra, 5 penta, 6 hexa, 7 hepta, 8 octa, 9 nona, 10 deca, 11 undeca, 12 dodeca, 18 octadeca.
+
+P: ¿Qué son los prefijos bis, tris y tetraquis?
+O: prefijos especiales; cuándo uso bis y tris; bis tris; cuándo se usa bis; tetraquis; hexaquis
+R: Se usan en IUPAC cuando el ion poliatómico está entre paréntesis en la fórmula: 2 bis, 3 tris, 4 tetraquis, 5 pentaquis, 6 hexaquis, 7 heptaquis. El nombre del ion va entre corchetes. Ejemplo: Ni₂(CrO₄)₃ tris [tetraoxocromato (VI)] de diníquel.
+
+P: ¿Cómo encuentro la carga del catión para nombrar?
+O: cómo sé la carga del metal; cómo saco la carga del hierro; carga del catión; calcular número de oxidación del catión
+R: La suma de cargas de un compuesto es cero. Multiplica la carga del anión por su subíndice y repártela entre los cationes. Ejemplo: Fe₂O₃ tiene 3 × O (2−) = 6−, repartido entre 2 Fe da 3+: hierro (III) o férrico.
+
+P: ¿Cómo armo la fórmula cruzando cargas?
+O: cruzar cargas; cómo formulo un compuesto; cómo escribo la fórmula a partir del nombre
+R: La carga de cada ion pasa a ser el subíndice del otro y luego se simplifica si se puede. Si hay más de un ion poliatómico, va entre paréntesis. Ejemplos: Al³⁺ + SO₄²⁻ → Al₂(SO₄)₃. Pb⁴⁺ + S²⁻ → Pb₂S₄ → PbS₂.
+
+P: ¿Cómo calculo el estado de oxidación del elemento central de un ion?
+O: estado de oxidación del azufre en el sulfato; número de oxidación del elemento central; por qué es (VI)
+R: El oxígeno vale −2 y el hidrógeno +1. La suma tiene que dar la carga del ion. Ejemplo en SO₄²⁻: x + 4(−2) = −2, entonces x = +6 y se escribe (VI). En Cr₂O₇²⁻: 2x − 14 = −2, x = +6.
+
+P: ¿Qué es un catión y qué es un anión?
+O: diferencia entre catión y anión; ion positivo; ion negativo
+R: Un catión es un ion con carga positiva (perdió electrones), como Na⁺ o Fe³⁺. Un anión es un ion con carga negativa (ganó electrones), como Cl⁻ o SO₄²⁻. En las fórmulas se escribe primero el catión y después el anión.
+
+P: ¿Qué diferencia hay entre un ion monoatómico y uno poliatómico?
+O: ion monoatómico; ion poliatómico; qué es un ion poliatómico
+R: Monoatómico: un solo átomo con carga (Na⁺, Cl⁻, O²⁻). Poliatómico: un grupo de átomos que juntos tienen carga (NH₄⁺, SO₄²⁻, NO₃⁻). En la fórmula, si hay más de un ion poliatómico, va entre paréntesis: Ca(NO₃)₂.
+
+P: ¿Cuáles son los cationes de carga fija?
+O: cationes con una sola carga; cationes invariables; carga fija lista
+R: • 1+: H, Li, Na, K, Rb, Cs, Fr, Ag.
+• 2+: Be, Mg, Ca, Sr, Ba, Zn, Cd.
+• 3+: Al, B, Ga, In, Y, Sc.
+• 4+: Si, Zr, Hf.
+Con ellos se usa el nombre funcional (no llevan romanos ni -oso/-ico).
+
+P: ¿Cuáles son los cationes de carga variable?
+O: cationes con dos cargas; oso e ico de cada metal; ferroso férrico cuproso cúprico
+R: • 1+ y 2+: mercurio (mercuroso, mercúrico), cobre (cuproso, cúprico).
+• 1+ y 3+: oro (auroso, áurico).
+• 2+ y 3+: hierro (ferroso, férrico), cobalto (cobaltoso, cobáltico), níquel (niqueloso, niquélico).
+• 2+ y 4+: plomo (plumboso, plúmbico), estaño (estanoso, estánico), platino (platinoso, platínico), carbono, germanio.
+• 3+ y 5+: bismuto, arsénico, antimonio, nitrógeno, fósforo.
+
+P: ¿Qué elementos tienen más de dos cargas?
+O: cloro bromo yodo cargas; cargas del manganeso; cargas del cromo; cargas del azufre
+R: • Cloro, bromo y yodo: 1+, 3+, 5+, 7+.
+• Azufre, selenio y telurio: 2+, 4+, 6+.
+• Cromo: 2+, 3+, 6+.
+• Manganeso: 2+, 3+, 4+, 6+, 7+.
+• Vanadio: 2+, 3+, 4+, 5+.
+• Molibdeno: 2+, 3+, 4+, 5+, 6+.
+Cromo, manganeso, vanadio y molibdeno se nombran en sistema stock.
+
+P: ¿Cuáles son los aniones monoatómicos?
+O: aniones terminados en uro; fluoruro cloruro sulfuro; carga del nitruro; carga del carburo
+R: • 1−: fluoruro F, cloruro Cl, bromuro Br, yoduro I, hidruro H.
+• 2−: óxido O, sulfuro S, seleniuro Se, telururo Te.
+• 3−: nitruro N, fosfuro P, arseniuro As, antimoniuro Sb.
+• 4−: carburo C, silicuro Si.
+
+P: ¿Qué diferencia hay entre -ito y -ato en los aniones poliatómicos?
+O: nitrito y nitrato; sulfito y sulfato; diferencia entre ito y ato
+R: Con el mismo elemento central, el que termina en -ato tiene un oxígeno más que el que termina en -ito: nitrito NO₂⁻ y nitrato NO₃⁻, sulfito SO₃²⁻ y sulfato SO₄²⁻, fosfito PO₃³⁻ y fosfato PO₄³⁻. Con cloro, bromo y yodo hay cuatro: hipoclorito ClO⁻, clorito ClO₂⁻, clorato ClO₃⁻, perclorato ClO₄⁻.
+
+P: ¿Cuáles son los iones poliatómicos de carga 1−?
+O: poliatómicos con carga menos uno; lista de iones 1-
+R: Acetato C₂H₃O₂⁻, hidrógeno carbonato HCO₃⁻, hidrógeno sulfato HSO₄⁻, hidrógeno sulfito HSO₃⁻, fosfato de dihidrógeno H₂PO₄⁻, cianuro CN⁻, hipoclorito ClO⁻, clorito ClO₂⁻, clorato ClO₃⁻, perclorato ClO₄⁻ (igual con bromo y yodo), hidróxido OH⁻, nitrito NO₂⁻, nitrato NO₃⁻, permanganato MnO₄⁻, sulfocianuro CNS⁻ y bismutato BiO₃⁻.
+
+P: ¿Cuáles son los iones poliatómicos de carga 2−, 3− y 4−?
+O: iones con carga menos dos; poliatómicos 3-; poliatómicos 4-
+R: • 2−: carbonato CO₃, cromato CrO₄, dicromato Cr₂O₇, oxalato C₂O₄, fosfato de hidrógeno HPO₄, manganato MnO₄, sulfato SO₄, sulfito SO₃, metasilicato SiO₃.
+• 3−: arseniato AsO₄, arsenito AsO₃, fosfito PO₃, fosfato PO₄, borato BO₃, bismutito BiO₃, ferricianuro Fe(CN)₆.
+• 4−: ortosilicato SiO₄, ferrocianuro Fe(CN)₆.
+
+P: ¿Qué es el ion amonio?
+O: NH4; amonio carga; catión poliatómico
+R: Es NH₄⁺, el único catión poliatómico de la lista. Tiene carga fija 1+, así que se nombra como un metal de carga fija: NH₄Cl cloruro de amonio, (NH₄)₂SO₄ sulfato de amonio. Si hay más de uno va entre paréntesis.
+
+P: ¿Qué diferencia hay entre permanganato y manganato?
+O: MnO4 carga; permanganato o manganato
+R: Los dos se escriben MnO₄, pero tienen distinta carga: permanganato MnO₄⁻ (1−) y manganato MnO₄²⁻ (2−). KMnO₄ es permanganato de potasio y K₂MnO₄ es manganato de potasio.
+
+P: ¿Qué diferencia hay entre cromato y dicromato?
+O: CrO4 y Cr2O7; dicromato carga
+R: Cromato es CrO₄²⁻ y dicromato es Cr₂O₇²⁻; los dos tienen carga 2− y el cromo con estado de oxidación +6. K₂CrO₄ es cromato de potasio y K₂Cr₂O₇ dicromato de potasio.
+
+P: ¿Qué es un hidrácido?
+O: ácido binario; hidrácidos definición; ácido hídrico
+R: Es el hidrógeno positivo (H⁺) unido a un no metal de los grupos 16 o 17: F, Cl, Br, I, S, Se, Te. Fórmula general H–Y, con el H escrito primero. Sus disoluciones en agua son ácidas. Ejemplos: HCl, HF, H2S.
+
+P: ¿Cómo se nombra un hidrácido?
+O: nombre de HCl; ácido clorhídrico; ácido sulfhídrico; nombrar hidrácido en SE
+R: • NF: ácido + raíz del no metal + -hídrico. HCl ácido clorhídrico, H₂S ácido sulfhídrico, HI ácido yodhídrico.
+• SE: anión-uro de prefijo + hidrógeno. HCl cloruro de hidrógeno, H₂Te telururo de dihidrógeno.
+
+P: ¿Qué es un hidruro?
+O: hidruro metálico; hidruro no metálico; diferencia entre hidruro metálico y no metálico
+R: Es el hidrógeno negativo (H⁻, hidruro) unido a otro elemento, con el H escrito al final. Hidruro metálico: con un metal (MgH₂, FeH₃). Hidruro no metálico: con un no metal (NH₃, CH₄, SH₂). Sus disoluciones no son ácidas.
+
+P: ¿Cuál es la diferencia entre H2S y SH2?
+O: H2S o SH2; hidrácido o hidruro; dónde va el hidrógeno
+R: El orden importa. H₂S, con el H primero, es un hidrácido: ácido sulfhídrico. SH₂, con el H al final, es un hidruro no metálico: hidruro hiposulfuroso o hidruro de azufre (II).
+
+P: ¿Cómo se nombran los hidruros?
+O: nombre de FeH3; hidruro férrico; trihidruro; nombrar hidruro en stock
+R: • NF (carga fija): hidruro de magnesio, MgH₂.
+• SA: hidruro + metal en -oso/-ico: FeH₃ hidruro férrico.
+• SS: hidruro de platino (IV), PtH₄.
+• SE: prefijo + hidruro de metal: CoH₃ trihidruro de cobalto.
+Los no metálicos igual: SH₂ hidruro hiposulfuroso, ClH₇ hidruro de cloro (VII), IH₅ pentahidruro de yodo.
+
+P: ¿Cuáles son los nombres vulgares de los hidruros?
+O: amoníaco fosfina arsina; nombre común de NH3; qué es la estibina; silano borano metano
+R: NH₃ amoníaco, PH₃ fosfina, AsH₃ arsina, SbH₃ estibina, SiH₄ silano, BH₃ borano y CH₄ metano.
+
+P: ¿Qué es un óxido?
+O: óxido metálico; óxido no metálico; definición de óxido
+R: Es el oxígeno (O²⁻) unido a otro elemento. Óxido metálico: con un metal (Na₂O, CuO). Óxido no metálico: con un no metal (CO₂, Cl₂O₇). Fórmula general X–O.
+
+P: ¿Qué es un anhídrido?
+O: anhídrido carbónico; nombre funcional de los óxidos no metálicos; anhídrido sulfúrico
+R: Es el nombre funcional (NF) de los óxidos no metálicos: anhídrido + no metal con -oso/-ico (y hipo/per si tiene más cargas). CO₂ anhídrido carbónico, CO anhídrido carbonoso, Cl₂O₅ anhídrido clórico, N₂O₅ anhídrido nítrico.
+
+P: ¿Cómo se nombran los óxidos?
+O: nombre de CuO; óxido de cobre (II); trióxido de dinitrógeno; monóxido
+R: • NF (carga fija): CaO óxido de calcio.
+• SA: SnO óxido estanoso.
+• SS: CuO óxido de cobre (II), SO₂ óxido de azufre (IV).
+• SE: prefijo + óxido de prefijo + elemento: N₂O₃ trióxido de dinitrógeno, Y₂O₃ trióxido de diytrio, SO monóxido de azufre.
+
+P: ¿Qué es un peróxido?
+O: ion peróxido; O2 2-; peróxido definición
+R: Es un metal unido al ion peróxido O₂²⁻, en el que cada oxígeno tiene −1. Se nombra en nombre funcional: peróxido de + metal. Ejemplos: Na₂O₂ peróxido de sodio, ZnO₂ peróxido de zinc, H₂O₂ peróxido de hidrógeno.
+
+P: ¿Cómo formulo un peróxido?
+O: fórmula del peróxido de aluminio; por qué Sc2O6; no se simplifica el peróxido
+R: Cruza la carga del metal con la del peróxido (2−) y no simplifiques el 2 del oxígeno: el ion O₂ va completo. Na⁺ → Na₂O₂. Zn²⁺ → ZnO₂. Al³⁺ → Al₂O₆. Sc³⁺ → Sc₂O₆.
+
+P: ¿Cómo distingo un óxido de un peróxido?
+O: ZnO2 es óxido o peróxido; diferencia entre óxido y peróxido
+R: Mira la carga del metal. Si el oxígeno cuadra con O²⁻ es óxido; si hay el doble de oxígeno del que pide la carga, es peróxido. El zinc es 2+: ZnO es óxido de zinc y ZnO₂ es peróxido de zinc.
+
+P: ¿Qué es una sal binaria?
+O: sales binarias; metal con no metal; nombre de NaCl
+R: Es un metal unido a un no metal que no sea oxígeno ni hidrógeno. El no metal termina en -uro. Ejemplos: NaCl cloruro de sodio, K₂S sulfuro de potasio, Ca₃N₂ nitruro de calcio.
+
+P: ¿Cómo se nombran las sales binarias en cada sistema?
+O: nombre de PbS2; sulfuro de plomo (IV); cloruro auroso; pentacarburo
+R: • NF: NaCl cloruro de sodio.
+• SA: AuCl cloruro auroso, HgF₂ fluoruro mercúrico.
+• SS: PbS₂ sulfuro de plomo (IV), SnSe₂ seleniuro de estaño (IV).
+• SE: Bi₄C₅ pentacarburo de tetrabismuto, Sc₂Se₃ triseleniuro de diescandio.
+
+P: ¿Cómo formulo una sal binaria a partir del nombre?
+O: fórmula del fosfuro de níquel (III); fórmula de carburo de aluminio
+R: 1. Identifica el catión y su carga (el romano o el -oso/-ico te la da).
+2. Identifica el anión y su carga.
+3. Cruza las cargas y simplifica.
+Ejemplos: fosfuro de níquel (III): Ni³⁺ + P³⁻ → NiP. Carburo de aluminio: Al³⁺ + C⁴⁻ → Al₄C₃.
+
+P: ¿Qué es un hidróxido?
+O: qué es una base; hidróxidos definición; OH
+R: Es un metal o el ion amonio unido al ion hidróxido OH⁻. Sus disoluciones son alcalinas, por eso se llaman bases. Fórmula general X–OH; si hay más de un OH va entre paréntesis: Fe(OH)₃.
+
+P: ¿Cómo se nombran los hidróxidos?
+O: nombre de Fe(OH)3; hidróxido férrico; trihidróxido de hierro
+R: • NF: NaOH hidróxido de sodio.
+• SA: Ni(OH)₂ hidróxido niqueloso.
+• SS: Fe(OH)₃ hidróxido de hierro (III).
+• SE: Fe(OH)₃ trihidróxido de hierro.
+• NV: NaOH lejía o sosa cáustica, Ca(OH)₂ cal apagada, Mg(OH)₂ leche de magnesia.
+
+P: ¿Qué es un oxoácido?
+O: ácido ternario; oxácido; definición de oxoácido
+R: Es hidrógeno (H⁺) unido a un ion poliatómico con oxígeno. Lleva tantos H como la carga del anión. Ejemplos: HNO₃, H₂SO₄, H₃PO₄, HClO.
+
+P: ¿Cómo se nombra un oxoácido en nombre funcional?
+O: ito oso ato ico; ácido sulfúrico; ácido nitroso; nombre de H2SO3
+R: Se dice "ácido" y se cambia la terminación del anión: -ito pasa a -oso y -ato pasa a -ico. Nitrito → ácido nitroso (HNO₂). Sulfato → ácido sulfúrico (H₂SO₄). Sulfito → ácido sulfuroso (H₂SO₃). Perclorato → ácido perclórico (HClO₄).
+
+P: ¿Cómo se nombra un oxoácido en SE y en IUPAC?
+O: hipoclorito de hidrógeno; tetraoxofosfato de trihidrógeno; oxoácido en SI
+R: • SE: anión de prefijo + hidrógeno. HClO hipoclorito de hidrógeno, HClO₂ clorito de hidrógeno.
+• SI: prefijo-oxo + anión en -ato (estado de oxidación) de prefijo + hidrógeno. H₃PO₄ tetraoxofosfato (V) de trihidrógeno, H₂CO₃ trioxocarbonato (IV) de dihidrógeno, H₂CrO₄ tetraoxocromato (VI) de dihidrógeno.
+
+P: ¿Qué es una oxosal?
+O: sal neutra; oxisal; definición de oxosal
+R: Es una sal neutra: un catión metálico o el amonio unido a un ion poliatómico con oxígeno, sin hidrógeno. Ejemplos: NaClO₄, KNO₃, Mg₃(PO₄)₂, CaCO₃.
+
+P: ¿Cómo se nombran las oxosales?
+O: nombre de AgNO3; sulfato cúprico; difosfato de tricalcio; oxosal en IUPAC
+R: • NF: AgNO₃ nitrato de plata.
+• SA: CuSO₄ sulfato cúprico.
+• SS: PbSO₄ sulfato de plomo (II).
+• SE: Ca₃(PO₄)₂ difosfato de tricalcio.
+• SI: AgNO₃ trioxonitrato (V) de plata; Co₃(PO₃)₂ bis [trioxofosfato (III)] de tricobalto; Cr(BrO)₆ hexaquis [monoxobromato (I)] de cromo.
+
+P: ¿Qué diferencia hay entre un oxoácido, una oxosal y una sal ácida?
+O: oxoácido u oxosal; diferencia entre sal ácida y oxosal
+R: • Oxoácido: solo hidrógeno + ion con oxígeno (H₂SO₄).
+• Oxosal: metal o amonio + ion con oxígeno, sin hidrógeno (Na₂SO₄).
+• Sal ácida: metal o amonio + ion que todavía tiene hidrógeno (NaHSO₄).
+
+P: ¿Qué es una sal ácida?
+O: sales ácidas; definición de sal ácida; por qué se llama ácida
+R: Viene de un ácido con más de un hidrógeno que se puede liberar, en el que no se reemplazaron todos los H por metal. El anión conserva al menos un H: HCO₃⁻, HSO₄⁻, H₂PO₄⁻, HPO₄²⁻. Ejemplos: NaHCO₃, KHSO₄. El nombre no significa que sea ácida: el NaHCO₃ tiene carácter básico.
+
+P: ¿Cómo se disocia el ácido fosfórico?
+O: H3PO4 pierde hidrógenos; ácido triprótico; dihidrógenofosfato e hidrógenofosfato
+R: El H₃PO₄ es triprótico: pierde sus tres H⁺ de uno en uno y cada vez el ion suma una carga negativa.
+1. H₃PO₄ → H⁺ + H₂PO₄⁻ (dihidrógenofosfato).
+2. H₂PO₄⁻ → H⁺ + HPO₄²⁻ (hidrógenofosfato).
+3. HPO₄²⁻ → H⁺ + PO₄³⁻ (fosfato).
+
+P: ¿Cómo se nombran las sales ácidas?
+O: hidrógenocarbonato; nombre de NaHCO3; dihidrógenofosfato de litio; sal ácida en stock
+R: Se nombran como las oxosales, poniendo "hidrógeno" (con su prefijo si son 2) delante del anión.
+• NF: KHCO₃ hidrógenocarbonato de potasio; LiH₂PO₄ dihidrógenofosfato de litio.
+• SA: Pb(HCO₃)₄ hidrógenocarbonato plúmbico.
+• SS: Au(HSO₃)₃ hidrógenosulfito de oro (III).
+
+P: ¿Cómo se nombran las sales ácidas en SE y en IUPAC?
+O: sal ácida en estequiométrico; tris hidrógeno tetraoxofosfato; trihidrógenofosfato de dialuminio
+R: • SE: prefijo de cuántos aniones + (prefijo)hidrógeno + anión de prefijo + catión. Al₂(HPO₄)₃ trihidrógenofosfato de dialuminio; Sb(H₂PO₄)₃ tridihidrógenofosfato de antimonio.
+• SI: el hidrógeno va dentro del corchete. Al₂(HPO₄)₃ tris [hidrógeno tetraoxofosfato (V)] de dialuminio.
+
+P: ¿Cómo formulo una sal ácida?
+O: fórmula del hidrógenosulfito de oro (III); carga del hidrógenocarbonato; fórmula de sal ácida
+R: 1. Busca la carga del anión original y réstale 1 por cada H: CO₃²⁻ → HCO₃⁻; PO₄³⁻ → H₂PO₄⁻ o HPO₄²⁻.
+2. Cruza con la carga del catión.
+Ejemplo: hidrógenosulfito de oro (III): Au³⁺ + HSO₃⁻ → Au(HSO₃)₃.
+
+P: ¿Qué son el hidrógenosulfuro y el hidrógenotelururo?
+O: HS; NaHS; hidrógenosulfuro de sodio; LiHTe
+R: Son aniones que salen de un hidrácido que perdió solo un H: HS⁻ (hidrógenosulfuro) viene del H₂S y HTe⁻ (hidrógenotelururo) del H₂Te. Tienen carga 1−. Ejemplos: NaHS hidrógenosulfuro de sodio, Ba(HS)₂ hidrógenosulfuro de bario, LiHTe hidrógenotelururo de litio. Son sales ácidas.
+
+P: ¿Qué es una sal básica?
+O: sales básicas; definición de sal básica; hidroxisal
+R: Es una sal que conserva al menos un OH⁻ junto a otro anión: una base que no se neutralizó del todo. Ejemplo: Cu(OH)₂ + HCl → Cu(OH)Cl + H₂O. Tiene carácter básico (pH mayor que 7).
+
+P: ¿Cómo se nombran las sales básicas?
+O: hidroxi; nombre de Mg(OH)Cl; trihidroxi-cloruro; hidroxi-sulfato férrico
+R: Se empieza con "hidroxi-" (dihidroxi-, trihidroxi-… según la cantidad de OH), luego el anión y el catión según el sistema.
+• NF: Mg(OH)Cl hidroxi-cloruro de magnesio; Al₂(OH)₄SO₄ tetrahidroxi-sulfato de aluminio.
+• SA: Fe(OH)SO₄ hidroxi-sulfato férrico.
+• SS: Cu₂(OH)₃Cl trihidroxi-cloruro de cobre (II).
+• SE: Cu₂(OH)₃Cl trihidroxi-cloruro de dicobre.
+
+P: ¿Cómo formulo una sal básica?
+O: fórmula de dihidroxi-nitrato de níquel (III); cuántos metales lleva una sal básica
+R: 1. Suma las cargas negativas: cada OH es 1− y súmale la del otro anión.
+2. Busca cuántos cationes hacen falta para igualar esa suma.
+Ejemplos: dihidroxi-nitrato de níquel (III): 2 OH + NO₃ = 3−, un Ni³⁺ → Ni(OH)₂NO₃. Tetrahidroxi-sulfato de bismuto (III): 4 + 2 = 6−, dos Bi³⁺ → Bi₂(OH)₄SO₄.
+
+P: ¿Qué es una sal doble?
+O: sales dobles; definición de sal doble; dos cationes
+R: Tiene dos cationes con un anión, un catión con dos aniones, o dos cationes con dos aniones. Ejemplos: AlNa(CrO₄)₂ (dos cationes), (NH₄)₃ClSO₄ (dos aniones), FeNaSO₄Cl₂ (dos y dos).
+
+P: ¿Qué es una sal triple?
+O: sales triples; definición de sal triple; tres cationes
+R: Tiene tres cationes o tres aniones (3 + 1, 1 + 3, 2 + 3, 3 + 2 o 3 + 3). Ejemplos: AlKNa(NO₃)₅ (tres cationes), TiBrClSO₄ (tres aniones), KCaCu(NO₂)₅.
+
+P: ¿Cómo se nombran las sales dobles y triples?
+O: orden alfabético en sales dobles; guiones en el nombre; nombre de AlNa(CrO4)2
+R: Primero los aniones separados por guiones y después los cationes separados por guiones, cada grupo en orden alfabético por el nombre del ion (sin contar los prefijos). Ejemplos: AlNa(CrO₄)₂ cromato de aluminio-sodio; AlKNa(NO₃)₅ nitrato de aluminio-potasio-sodio; PbBrClCO₃ bromuro-carbonato-cloruro de plomo (IV).
+
+P: ¿En qué orden van los iones en la fórmula de una sal doble?
+O: orden de los cationes en la fórmula; orden alfabético por símbolo
+R: En la fórmula se ordenan alfabéticamente por el símbolo; en el nombre, por el nombre del ion. Por eso en la fórmula Al va antes que Na (AlNa(CrO₄)₂) y en el nombre aluminio va antes que sodio.
+
+P: ¿Cómo se nombran las sales dobles en stock y en SE/SS?
+O: sulfuro de hierro (III)-potasio; dicloruro-sulfato; sal doble en stock
+R: • SS: se pone el romano a los cationes de carga variable. FeKS₂ sulfuro de hierro (III)-potasio; CoMg(ClO₃)₄ clorato de cobalto (II)-magnesio.
+• SE/SS: los aniones llevan prefijo de cantidad y los cationes su romano. FeNaSO₄Cl₂ dicloruro-sulfato de hierro (III)-sodio; AuNaCl₄ tetracloruro de oro (III)-sodio.
+
+P: ¿Una sal puede ser básica y doble a la vez?
+O: NaCa(OH)2Cl qué grupo es; sal básica doble; sal hidratada doble
+R: Sí. NaCa(OH)₂Cl tiene OH (básica) y dos cationes (doble); AlNH₄(SO₄)₂·12H₂O es hidratada y doble. En la práctica se acepta cualquiera de los dos grupos y la app te muestra el otro.
+
+P: ¿Qué es una sal hidratada?
+O: hidratos; sales hidratadas; agua de cristalización
+R: Es una sal cristalizada con cierto número de moléculas de agua por unidad fórmula. Es un compuesto de adición y se escribe con un punto: CuSO₄·5H₂O, FeCl₃·6H₂O.
+
+P: ¿Cómo se nombra una sal hidratada?
+O: pentahidratado; nombre de CuSO4·5H2O; cómo nombro un hidrato; cómo se nombran los hidratos
+R: Se nombra la sal en el sistema pedido y se agrega el prefijo del número de aguas + "hidratado". Ejemplos: CuSO₄·5H₂O sulfato cúprico pentahidratado (SA) o tetraoxosulfato (VI) de cobre pentahidratado (SI); Fe₃(PO₄)₂·8H₂O difosfato de trihierro octahidratado (SE); Al₂(SO₄)₃·18H₂O sulfato de aluminio octadecahidratado.
+
+P: ¿Cómo formulo una sal hidratada?
+O: fórmula del cloruro de aluminio trihidratado; dónde va el agua en la fórmula
+R: Formula primero la sal cruzando cargas y después agrega un punto, el número de aguas y H₂O. Ejemplo: cloruro de aluminio trihidratado → AlCl₃·3H₂O. Sulfato amonio-férrico dodecahidratado → NH₄Fe(SO₄)₂·12H₂O.
+
+P: ¿Qué diferencia hay entre ortosilicato y metasilicato?
+O: SiO4 y SiO3; ortosilicato carga; dihidrógenortosilicato
+R: Ortosilicato es SiO₄⁴⁻ (4−) y metasilicato es SiO₃²⁻ (2−). Del ortosilicato sale el dihidrógenortosilicato H₂SiO₄²⁻: CaH₂SiO₄ dihidrógenortosilicato de calcio.
+
+P: ¿Qué es el tiosulfato?
+O: S2O3; tiosulfato de sodio; selenato
+R: El tiosulfato es S₂O₃²⁻ (2−): Na₂S₂O₃·5H₂O es tiosulfato de sodio pentahidratado. El selenato es SeO₄²⁻, parecido al sulfato: Al(HSeO₄)₃ en SI/NF es tris [hidrógeno tetraoxoseleniato (VI)] de aluminio.
+
+P: ¿Qué es un nombre vulgar?
+O: nombres comunes; nombre vulgar definición; NV
+R: Es el nombre común de un compuesto, que no sigue las reglas de nomenclatura. Hay que memorizarlo. Ejemplos: H₂O agua, NaCl sal de mesa, NH₃ amoníaco.
+
+P: ¿Qué es la cal viva y qué es la cal apagada?
+O: cal viva fórmula; cal apagada fórmula; diferencia entre cal viva y cal apagada
+R: Cal viva es CaO (óxido de calcio). Cal apagada es Ca(OH)₂ (hidróxido de calcio): se forma cuando la cal viva reacciona con agua.
+
+P: ¿Qué es la leche de magnesia?
+O: Mg(OH)2 nombre común; leche magnesia fórmula
+R: Es Mg(OH)₂, hidróxido de magnesio.
+
+P: ¿Qué es el aceite de vitriolo?
+O: H2SO4 nombre vulgar; vitriolo
+R: Es H₂SO₄, ácido sulfúrico.
+
+P: ¿Qué es el ácido muriático?
+O: HCl nombre vulgar; muriático fórmula
+R: Es HCl, ácido clorhídrico.
+
+P: ¿Qué son las sales de Epsom?
+O: sales de Epson; MgSO4·7H2O; sal de Epsom fórmula
+R: Son MgSO₄·7H₂O, sulfato de magnesio heptahidratado. Se escribe Epsom, con m.
+
+P: ¿Qué es la lejía o sosa cáustica?
+O: NaOH nombre vulgar; soda cáustica; lejía fórmula
+R: Es NaOH, hidróxido de sodio.
+
+P: ¿Qué es el gas hilarante?
+O: N2O nombre común; gas de la risa
+R: Es N₂O.
+
+P: ¿Qué es el hielo seco?
+O: CO2 nombre vulgar; gas carbónico; hielo seco fórmula
+R: Es CO₂: en estado sólido se llama hielo seco y en gas, gas carbónico.
+
+P: ¿Qué es el polvo de hornear o bicarbonato?
+O: NaHCO3 nombre común; bicarbonato fórmula; polvo de hornear fórmula
+R: Es NaHCO₃, hidrógenocarbonato de sodio. Es una sal ácida aunque tiene carácter básico.
+
+P: ¿Cuál es la fórmula del mármol o piedra caliza?
+O: CaCO3 nombre vulgar; mármol fórmula; piedra caliza; yeso
+R: En la lista de nombres vulgares, CaCO₃ (carbonato de calcio) aparece como mármol, yeso o piedra caliza.
+
+P: ¿Cuál es la fórmula del azúcar y del vinagre?
+O: C12H22O11; vinagre fórmula; azúcar fórmula; ácido acético
+R: Azúcar: C₁₂H₂₂O₁₁. Vinagre: HC₂H₃O₂ (disolución de alrededor del 5 %).
+
+P: ¿Cuál es el nombre común de NaCl y de CH4?
+O: sal de mesa; metano gas natural; NaCl nombre vulgar
+R: NaCl es la sal de mesa. CH₄ es el metano (gas natural).
+
+P: ¿Cuáles son todos los nombres vulgares que debo saber?
+O: lista de nombres vulgares; tabla de nombres comunes
+R: Amoníaco NH₃, metano (gas natural) CH₄, fosfina PH₃, sal de mesa NaCl, silano SiH₄, agua H₂O, estibina SbH₃, lejía o sosa cáustica NaOH, arsina AsH₃, gas hilarante N₂O, borano BH₃, cal viva CaO, ácido muriático HCl, cal apagada Ca(OH)₂, mármol/yeso/piedra caliza CaCO₃, hielo seco o gas carbónico CO₂, leche de magnesia Mg(OH)₂, polvo de hornear o bicarbonato NaHCO₃, sales de Epsom MgSO₄·7H₂O, aceite de vitriolo H₂SO₄, azúcar C₁₂H₂₂O₁₁ y vinagre HC₂H₃O₂.
+
+P: ¿Cómo nombro FeCl3 en todos los sistemas?
+O: FeCl3 nombre; cloruro férrico; cloruro de hierro (III); tricloruro de hierro
+R: Primero la carga: 3 × Cl (1−) = 3−, así que el hierro es 3+.
+• SA: cloruro férrico.
+• SS: cloruro de hierro (III).
+• SE: tricloruro de hierro.
+No lleva NF porque el hierro tiene carga variable.
+
+P: ¿Por qué no puedo usar el nombre funcional con el hierro o el cobre?
+O: cuándo no se usa NF; nombre funcional con carga variable; por qué no hidróxido de hierro
+R: Porque el nombre funcional no dice la carga, y el hierro, el cobre y los demás cationes variables tienen más de una. "Cloruro de hierro" podría ser FeCl₂ o FeCl₃. Con ellos se usa SA (ferroso/férrico) o SS (hierro (II)/(III)).
+
+P: ¿Qué significa el número romano en tetraoxofosfato (V)?
+O: qué significa (V) en IUPAC; romano del ion; estado de oxidación en el nombre
+R: Es el estado de oxidación del elemento central del ion, no la carga del ion. En PO₄³⁻: x + 4(−2) = −3, x = +5, por eso es tetraoxofosfato (V).
+
+P: ¿Cómo distingo una sal ácida de una sal básica?
+O: diferencia entre sal ácida y sal básica; sal ácida o básica
+R: • Sal ácida: el hidrógeno está dentro del anión (NaHCO₃, KHSO₄). Se nombra con "hidrógeno".
+• Sal básica: tiene grupos OH además de otro anión (Mg(OH)Cl). Se nombra con "hidroxi-".
+
+P: ¿Cómo distingo una sal doble de una sal triple?
+O: doble o triple; cuántos iones tiene una sal triple
+R: Cuenta los cationes distintos y los aniones distintos. Si el lado con más tiene 2, es doble (AlNa(CrO₄)₂). Si alguno tiene 3, es triple (AlKNa(NO₃)₅ tiene tres cationes; TiBrClSO₄ tiene tres aniones).
+
+P: ¿Qué es el oxalato?
+O: C2O4; oxalato carga; ácido oxálico
+R: Es C₂O₄²⁻, de carga 2−. Su ácido es el ácido oxálico (H₂C₂O₄) y en IUPAC es tetraoxodicarbonato (III). Ejemplo: MgNi(C₂O₄)₂ oxalato de magnesio-níquel (II).
+
+P: ¿Qué es el acetato?
+O: C2H3O2; acetato carga; ácido acético; vinagre ion
+R: Es C₂H₃O₂⁻, de carga 1−. Su ácido es el ácido acético, que en disolución es el vinagre. Ejemplo: Ni(C₂H₃O₂)₃·3H₂O acetato niquélico trihidratado.
+
+P: ¿Qué son el cianuro y el sulfocianuro?
+O: CN; CNS; cianuro carga; sulfocianuro carga
+R: Cianuro es CN⁻ y sulfocianuro es CNS⁻; los dos tienen carga 1− y no llevan oxígeno. Ejemplo: KCN cianuro de potasio.
+
+P: ¿Qué son el ferrocianuro y el ferricianuro?
+O: Fe(CN)6; hexacianoferrato; ferrocianuro carga; ferricianuro carga
+R: Los dos son Fe(CN)₆, pero con distinta carga. Ferrocianuro o hexacianoferrato (II): Fe(CN)₆⁴⁻. Ferricianuro o hexacianoferrato (III): Fe(CN)₆³⁻.
+
+P: ¿Qué es el bismutato y el bismutito?
+O: BiO3 carga; bismutato o bismutito
+R: Los dos se escriben BiO₃. Bismutato es BiO₃⁻ (1−) y bismutito es BiO₃³⁻ (3−). Ejemplo: AlNi(OH)₃BiO₃ es trihidroxi-bismutito de aluminio-níquel (III).
+
+P: ¿Cuál es el error más común al formular?
+O: errores comunes al formular; por qué me sale mal la fórmula; olvidé el paréntesis
+R: • No simplificar los subíndices (Pb₂S₄ se escribe PbS₂).
+• Olvidar el paréntesis cuando hay varios iones poliatómicos: Ca(NO₃)₂, no CaNO₃2.
+• Simplificar un peróxido: Na₂O₂ no se simplifica a NaO.
+• Usar la carga equivocada de un catión variable: revisa el romano o el -oso/-ico.
+
+P: ¿Cuál es el error más común al nombrar?
+O: errores comunes al nombrar; por qué me sale mal el nombre
+R: • Usar NF con un catión de carga variable.
+• Olvidar el romano en stock o poner la carga del anión en vez de la del catión.
+• Confundir -ito y -ato (sulfito y sulfato).
+• En sales dobles, no ordenar alfabéticamente los iones.
+
+P: ¿Cómo nombro el amonio en una sal doble?
+O: NH4 en sal doble; amonio-sodio; fosfato amonio cobaltoso
+R: Como un catión de carga fija, en orden alfabético con el otro catión. NaNH₄Cr₂O₇ es dicromato de amonio-sodio; CoNH₄PO₄ en SA es fosfato de amonio-cobaltoso; NH₄Fe(SO₄)₂·12H₂O en SA es sulfato de amonio-férrico dodecahidratado.
+
+P: ¿Cómo nombro los óxidos hidratados?
+O: PbO·2H2O; óxido hidratado; óxido de plomo dihidratado
+R: Igual que las sales hidratadas: el nombre del óxido + prefijo + "hidratado". PbO·2H₂O en SS es óxido de plomo (II) dihidratado.
+
+P: ¿Qué temas tiene la teoría de la app?
+O: secciones de teoría; qué hay en teoría; temas de la app
+R: Lo básico (clasificación, sistemas, prefijos y cargas) y tres temas: 1. Binarios (hidrácidos, hidruros, óxidos, peróxidos y sales binarias). 2. Oxosales, oxoácidos e hidróxidos. 3. Sales ácidas, básicas, dobles, triples e hidratadas. Cada grupo tiene su definición, fórmula general, cómo reconocerlo y una tabla con el patrón y un ejemplo de cada sistema.
