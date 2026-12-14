@@ -18,9 +18,7 @@ Mientras lees, separa tres cosas:
 - **Las reglas y procedimientos** (cómo clasificar, cómo resolver, patrones): será la teoría.
 - **Los ejercicios de las hojas de práctica**: serán preguntas marcadas "Práctica de clase" y la prueba de que el motor responde bien.
 
-**No menciones las fuentes dentro de la app.** Nada de notas como "según la página 147 del libro", "ejemplo de la PPT", "como dice la profesora", "de tu hoja", "Participa 5.18" o un pie de página con las fuentes. El contenido se presenta directo; los ejercicios de las hojas pueden llevar su número (5.61b) para que el estudiante los ubique, pero sin página ni origen. Las fuentes solo van en el README del repo.
-
-Respeta las convenciones del profe aunque difieran de un libro estándar, porque así lo van a evaluar. Si encuentras un error claro en la guía (cargas que no cuadran, un nombre mal escrito), corrígelo en la app y avísale al estudiante qué cambiaste y por qué. Si la guía es ambigua, elige una interpretación, aplícala de forma consistente y díselo para que lo confirme con su profe.
+Respeta las convenciones del profe aunque difieran de un libro estándar, porque así lo van a evaluar. Si encuentras un error claro en la guía (cargas que no cuadran, un nombre mal escrito), corrígelo en la app y avísale al estudiante qué cambiaste y por qué. Si la guía es ambigua, elige una interpretación, aplícala de forma consistente y díselo para que lo confirme con su profe. Todo esto se habla en el chat; dentro de la app no se mencionan las fuentes (sección 4).
 
 ## 2. Preguntar antes de construir
 
@@ -56,7 +54,8 @@ Ejecuta el motor en Node con cada ejercicio de las hojas y compara con lo que es
 ## 4. Textos de la app: tono profesional
 
 La app tiene que verse como un producto terminado, no como una conversación. En la interfaz:
-- Sin notas ni comentarios hacia el estudiante: nada de "según tu profe", "según tu guía", "tus hojas", "aquí se respeta…", "Nota: …" ni frases informales como "el tema que faltaba".
+- **No menciones las fuentes.** Nada de notas como "según la página 147 del libro", "ejemplo de la PPT", "como dice la profesora", "según tu guía", "de tu hoja", "Participa 5.18" o un pie de página con las fuentes. El contenido se presenta directo; los ejercicios de las hojas pueden llevar su número (5.61b) para que el estudiante los ubique, pero sin página ni origen. Las fuentes solo van en el README del repo.
+- Sin notas ni comentarios hacia el estudiante: nada de "aquí se respeta…", "Nota: …", "tus hojas" ni frases informales como "el tema que faltaba".
 - Títulos y descripciones neutros y descriptivos ("Compuestos ternarios", "Incluye sales triples y sistemas combinados").
 - Etiquetas formales: los ejercicios de las hojas se marcan "Práctica de clase".
 - Las decisiones sobre la guía (errores corregidos, interpretaciones, diferencias con los libros) se explican al estudiante en el chat, nunca dentro de la app.
@@ -88,7 +87,7 @@ Publica en tres lugares y, en cada cambio posterior, actualiza los tres: link de
 
 Pídele que la abra en su teléfono y te mande una captura. Ajusta lo que vea raro. Cada cambio: compila, prueba en tamaño de teléfono, publica en el link de Claude, haz commit con un mensaje que describa el cambio en su idioma y haz push. Al terminar, envíale el `index.html` actualizado como archivo (y `preguntas-ebullo.txt` si cambió el contenido) y dile qué cambió, en qué links ya está y cuánto tarda Vercel.
 
-## 7. Preguntas para Ebullo (portal escolar)
+## 8. Preguntas para Ebullo (portal escolar)
 
 Cuando la app esté lista, genera unas 100 preguntas y respuestas del tema para que el estudiante las cargue en su portal escolar (repo `AngelGu05/aula-ciencias`). Ahí la mascota Ebullo responde las dudas de cada lección comparando lo que escribe el alumno con estas preguntas guardadas (por palabras, sin IA). Se pegan en *Admin → la lección → Preguntas → pegar en bloque*.
 
@@ -104,7 +103,7 @@ R: Es la capacidad de un átomo para atraer los electrones de un enlace...
 - `O:` otras formas de preguntar lo mismo, separadas por `;`. Ponlas siempre: con ellas Ebullo encuentra la pregunta aunque el alumno use otras palabras (sinónimos, abreviaturas como EI o EN, "grupo 7A").
 - `R:` la respuesta (máximo 4000 caracteres). Puede seguir en varias líneas (pasos 1., 2., 3. o viñetas •), pero ninguna línea de la respuesta puede empezar con `P:`, `O:` o `R:` (ni con `P.`, `O)`, `R-`), porque se leería como una pregunta nueva.
 - Cubre todo: cada definición, cada tendencia (hacia dónde aumenta y por qué), máximos y mínimos, excepciones, "cómo comparo / cómo ordeno" con un ejemplo, diferencias entre conceptos que se confunden, unidades y cómo usar la app. Respuestas cortas y sencillas, en el mismo lenguaje de la app.
-- Sin fuentes (regla de la sección 1) y con los mismos datos y criterios que la app, para que no se contradigan.
+- Sin fuentes (regla de la sección 4) y con los mismos datos y criterios que la app, para que no se contradigan.
 - El portal acepta hasta 200 por carga. Antes de entregarlo, comprueba con un script que el archivo se lee como `leerBloque`: cuenta las preguntas, revisa que ninguna quede vacía o pase los límites y que no haya repetidas.
 
 Guárdalo como `preguntas-ebullo.txt` en la carpeta de la app, haz commit y push, y **envíaselo como archivo adjunto** junto con el `index.html`, diciéndole dónde pegarlo.
